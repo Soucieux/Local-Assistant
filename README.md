@@ -690,6 +690,7 @@ One record per change; complete details and evidence are below. Older work dates
 
 | Record | Date | Highlights | Details |
 |---|---|---|---|
+| Documentation | 2026-09-24 | <ul><li><strong>Scripts:</strong> Every build, preparation, installation and check script opens with a header stating its purpose, inputs, what it reads and writes, and who runs it.</li></ul> | [Full record](#script-headers) |
 | v5.8 / build 58 | 2026-09-24 | <ul><li><strong>Fixes:</strong> Reminder summaries, History, and cards now count tag groups the same way, and a malformed scheduled reminder snapshot is reported once instead of on every poll.</li><li><strong>Extraction:</strong> HTML files are read by parsing their markup on the indexing actor rather than through the main-thread WebKit importer.</li><li><strong>Maintenance:</strong> Duplicated logic and unused code removed, repeated values named, and the Connector's parameter and return documentation completed.</li></ul> | [Full record](#v5-8-build-58) |
 | v5.7 / build 57 | 2026-09-23 | <ul><li><strong>Server kit:</strong> Ships the shared configuration the reminder bridge imports, so installing the kit onto an older server no longer fails at import.</li><li><strong>Setup:</strong> Carries bridge v1.5.1, whose installer names a missing CloudBase endpoint up front instead of timing out.</li></ul> | [Full record](#openclaw-kit-shared-config) |
 | v5.6 / build 56 | 2026-09-21 | <ul><li><strong>Identity:</strong> A private conversation core now connects visibly to local documents, voice input, and reminders.</li><li><strong>Delivery:</strong> The matching main app and Connector, plus the clean-Mac disk image, were rebuilt and validated.</li></ul> | [Full record](#private-local-capabilities-icon) |
@@ -730,6 +731,25 @@ One record per change; complete details and evidence are below. Older work dates
 <details>
 <summary>Full records for this table</summary>
 
+<a id="script-headers"></a>
+
+### Documentation
+
+- **Recorded date:** 2026-09-24.
+- **Scripts:** The ten zsh scripts under `Scripts/` now open with a header comment stating what the
+  script does, its inputs, what it reads and writes, and who runs it, the same documentation the
+  project's Swift declarations and Python functions carry. A reader can learn a script's purpose and
+  prerequisites from its first lines instead of working them out from its variable block.
+- **Scope:** Comments only. No script changes behavior, and the delivered v5.8/build 58 applications
+  and disk image at the project root remain current.
+
+**Evidence and delivery status**
+
+Every script passes `zsh -n`, and the documented index-activity check ran to completion with its
+header in place. Documentation only; delivered uncommitted and recorded in this documentation commit.
+
+[Back to change history](#change-history)
+
 <a id="v5-8-build-58"></a>
 
 ### v5.8 / build 58
@@ -768,9 +788,9 @@ One batch of corrections across every first-party file. Local Assistant and Open
 
 **Evidence and delivery status**
 
-Source change only. 155 macOS test cases and all 43 Connector tests pass against this source from a Debug build kept outside the project; the index-activity and indexing-decision script checks pass; and the Connector companion sources type-check with the build script's settings.
+155 macOS test cases and all 43 Connector tests pass against this source from a Debug build kept outside the project; the index-activity and indexing-decision script checks pass; and the Connector companion sources type-check with the build script's settings. The interface changes — token-named colors with the same system values and one reworded setup sentence — were reviewed visually on 2026-09-23.
 
-Not established: no Release build, signing, disk image, installation, or launch was performed, so the v5.7/build 57 applications at the project root remain the delivered artifacts and do not contain these changes. The interface changes — token-named colors with the same system values and one reworded setup sentence — were reviewed visually on 2026-09-23. The source was delivered uncommitted and recorded in `4d31e2f`.
+The offline Release build produced the signed v5.8/build 58 main application, the matching signed Connector, and `Local Assistant Release.dmg`, which replace the v5.7 artifacts at the project root. Both bundles passed strict deep signature verification, the main app passed the offline-boundary audit, the disk image checksum is valid, and the Connector's embedded kit carries `config.py`, `config.sh` and the v1.5.1 installer, each identical to its source. The user opened the built application on 2026-09-24 and confirmed it works. Not established by this build: the signature is ad-hoc with the hardened runtime rather than Developer ID, so the disk image is not notarized for distribution beyond this Mac. The source was delivered uncommitted and recorded in `4d31e2f` and `7f0c8ee`; the build is recorded in `184ba20`, and the public mirror was published from it on 2026-09-24, its tip `973dd1d` matching this folder's tree and commit sequence.
 
 [Back to change history](#change-history)
 
