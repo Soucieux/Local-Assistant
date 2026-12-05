@@ -718,7 +718,7 @@ For source changes, follow the [Local Assistant contribution guide](CONTRIBUTING
 <!-- project-control:section=history -->
 ## Change history
 
-![Changelog history, Aug – Oct 2026: 91 entries; busiest August 2026 (57); v0.1 → v6.7 over 67 releases.](CHANGELOG.svg)
+![Changelog history, Aug – Oct 2026: 67 releases, v0.1 → v6.7; 91 entries; busiest August 2026 (57).](CHANGELOG.svg)
 
 **Change-history numbering:** This project uses marketing versions and integer build numbers.
 Follow the [version and build policy](CONTRIBUTING.md#version-and-build-policy).
