@@ -316,7 +316,7 @@ Local Assistant and OpenClaw Connector advance to v6.4/build 64; the Connector's
 - The set replaced the v6.3 artifacts at the project root, where the application launched, stayed running for ten seconds without a crash report, and quit on request.
 - On 2026-10-05 the owner chose the Mac library in the delivered app and confirmed that selecting the model folder and voice input work; the app verified all 23 model files at the library's paths.
 - The replaced v6.3 set and the 23 model links in the sandbox's earlier Models folder were moved to the Trash with approval on 2026-10-05.
-- Delivered uncommitted on 2026-10-05, then committed as `e43fce6`, including this citation.
+- Delivered uncommitted on 2026-10-05, then committed as `f92b96c`, including this citation.
 
 <a id="readme-structure"></a>
 
@@ -376,7 +376,7 @@ All 43 Connector tests passed.
 
 - The set then replaced the v6.2 artifacts at the project root, where it passed the same identity, signature, offline-boundary and disk-image checks with its kit matching this source; the application launched from there, stayed running, quit on request, and left no crash report.
 - The owner moved the replaced v6.2 set to the Trash before the new set was copied in.
-- Delivered uncommitted on 2026-10-02, then committed as `0e66c4b`, including this record, and published to the public repository the same day.
+- Delivered uncommitted on 2026-10-02, then committed as `c090b7a`, including this record, and published to the public repository the same day.
 
 <a id="v6-2-build-62"></a>
 
@@ -405,7 +405,7 @@ All 43 Connector tests passed, including the check that every module a shipped k
 
 - The set then replaced the v6.1 artifacts at the project root, where it passed the same identity, signature, offline-boundary and disk-image checks with its kit matching the committed source; the application launched from there, stayed running, quit on request, and left no crash report.
 - Once those checks passed, the replaced v6.1 set and the llama.cpp build intermediates under `Vendor/`, which the next release build recreates, were moved to the Trash with approval.
-- Delivered uncommitted, then committed as `6abe472` and published to the public repository on 2026-10-02.
+- Delivered uncommitted, then committed as `73d4882` and published to the public repository on 2026-10-02.
 
 <a id="v6-1-build-61"></a>
 
@@ -443,7 +443,7 @@ All 43 Connector tests passed, and the check that every module a shipped kit fil
 
 - The set then replaced the v6.0 artifacts at the project root, where it passed the same identity, signature, offline-boundary and disk-image checks; the application launched from there, stayed running, quit on request, and left no crash report.
 - The replaced v6.0 set is kept as a recovery copy outside the project until it is moved to the Trash.
-- Delivered uncommitted, then committed as `8ebac80` and published to the public repository on 2026-10-01.
+- Delivered uncommitted, then committed as `723ba8a` and published to the public repository on 2026-10-01.
 
 <a id="v6-0-build-60"></a>
 
@@ -477,7 +477,7 @@ All 43 Connector tests passed, including the check that every module a shipped k
 
 - All 26 files in the Connector's embedded kit match their committed OpenClaw source byte for byte.
 - The replaced v5.9 set is kept as a recovery copy outside the project until its removal is approved.
-- Committed as `e8d6b23` and published to the public repository on 2026-09-27.
+- Committed as `0018673` and published to the public repository on 2026-09-27.
 
 <a id="v5-9-build-59"></a>
 
@@ -508,7 +508,7 @@ The offline Release build produced the signed v5.9/build 59 main application, th
 ### Delivered
 
 - The replaced v5.8 set, kept as a recovery copy outside the project until these checks passed, was then moved to the Trash with approval, together with the llama.cpp build intermediates under `Vendor/`, which the next release build recreates.
-- Delivered uncommitted and recorded in `e8d6b23`; the public mirror still carries v5.8.
+- Delivered uncommitted and recorded in `0018673`; the public mirror still carries v5.8.
 
 <a id="script-headers"></a>
 
@@ -614,7 +614,7 @@ The offline Release build produced the signed v5.8/build 58 main application, th
 
 ### Delivered
 
-- The source was delivered uncommitted and recorded in `f8c0afc`; the build is recorded in `ee94356`, and the public mirror was published from it on 2026-09-24, its tip `26a11b1` matching this folder's tree and commit sequence.
+- The source was delivered uncommitted and recorded in `9c0cfae`; the build is recorded in `ca5c439`, and the public mirror was published from it on 2026-09-24, its tip `ca5c439` matching this folder's tree and commit sequence.
 
 <a id="openclaw-kit-shared-config"></a>
 
@@ -756,7 +756,7 @@ Source change only. A kit built from this source was confirmed to carry the pack
 
 146 macOS test cases and all 40 Connector tests pass against this source; the Debug test cache was removed afterwards so the project root holds only the delivered build.
 
-Not established by this build: the applications were not launched, so runtime behaviour is unverified, and the signature is ad-hoc with the hardened runtime rather than Developer ID, so the artifacts are not notarized for distribution beyond this Mac. The source was uncommitted at delivery and is recorded in `bd85176`.
+Not established by this build: the applications were not launched, so runtime behaviour is unverified, and the signature is ad-hoc with the hardened runtime rather than Developer ID, so the artifacts are not notarized for distribution beyond this Mac. The source was uncommitted at delivery and is recorded in `cdd6e61`.
 
 <a id="soucieux-proprietary-license"></a>
 
@@ -812,7 +812,7 @@ Not established by this build: the applications were not launched, so runtime be
 
 ### Delivered
 
-- **Status:** Documentation changes only; initially delivered uncommitted and recorded in `030b8b0`. Existing application versions, artifacts, and deployment state are unchanged.
+- **Status:** Documentation changes only; initially delivered uncommitted and recorded in `d5baea8`. Existing application versions, artifacts, and deployment state are unchanged.
 
 <a id="change-1"></a>
 <a id="readability-maintenance"></a>
@@ -845,7 +845,7 @@ Local documentation changes; initially delivered uncommitted and recorded in thi
 
 ### Delivered
 
-Local documentation update; initially delivered uncommitted and recorded in `030b8b0`
+Local documentation update; initially delivered uncommitted and recorded in `d5baea8`
 
 <a id="change-3"></a>
 
@@ -1099,7 +1099,7 @@ Historical work record
 
 ### Delivered
 
-`0d6fcec`, `4a03fa8`
+`0f69aa7`, `e827cdd`
 
 <a id="change-9"></a>
 
@@ -1121,7 +1121,7 @@ Historical work record
 
 ### Delivered
 
-`a03b85d`, `8e97b28`, `d7a9ee3`, `0a0a968`
+`eda992c`, `fae04a9`, `13dfd93`, `ab357fd`
 
 <a id="change-10"></a>
 
@@ -1267,9 +1267,9 @@ Seven end-to-end run tests now cover the first scan, unchanged and modified file
 
 ### Delivered
 
-`66ae195` (2026-08-28)
+`8e0613a` (2026-08-28)
 
-Version-index record in `66ae195`; related date-group work: `8a8adb2`, `5069795`, `ad2bafb`, `30e6ac6`, `3573bd4`, `2f88b10`
+Version-index record in `8e0613a`; related date-group work: `64bba69`, `ddcfd0e`, `9c83d1f`, `842b064`, `b623a65`
 
 <a id="change-11"></a>
 
@@ -1328,7 +1328,7 @@ Git reconciliation: Committed the reminder/Connector and responsive-interface se
 
 ### Delivered
 
-Version-index record in `97c67b2` (2026-08-26); related date-group work in `dfb5057`, `5da7990`, `6185970`, `ea58bc9`, `d2cb05a`, `3c86ab5`, `fd7e699`, `bdaaa32`, `fd04bad`, `fb23daf`, `0aa61c2`, `d5a05f9`, `3d9a9dd`, `f1fdc92`, `53329ef`, `8a1b9d6`, `f314715`, `8b687f7`, `7a6fb00`, `af78bb9`, `58771b6`, `c2a9132`, `c8189cd`
+Version-index record in `463bcab` (2026-08-26); related date-group work in `1251e1d`, `ea00a67`, `2746921`, `cb647a8`, `800fd66`, `58ae8b7`, `65a7e81`, `cf3eb8e`, `1cdc341`, `551a568`, `6fde34a`, `27df2e2`, `9acf1a0`, `8257bac`, `832a7d9`, `1aa0cfd`, `f0f12fb`, `50c5fa9`, `eca1a31`, `a9c5354`, `566942f`, `00b12b3`
 
 <a id="change-12"></a>
 
@@ -1361,9 +1361,9 @@ Version-index record in `97c67b2` (2026-08-26); related date-group work in `dfb5
 
 ### Delivered
 
-`8b687f7` (2026-08-26)
+`f0f12fb` (2026-08-26)
 
-Version-index record in `8b687f7`
+Version-index record in `f0f12fb`
 
 <a id="change-13"></a>
 
@@ -1398,9 +1398,9 @@ Version-index record in `8b687f7`
 
 ### Delivered
 
-`53329ef` (2026-08-26)
+`8257bac` (2026-08-26)
 
-Version-index record in `53329ef`
+Version-index record in `8257bac`
 
 <a id="change-14"></a>
 
@@ -1439,9 +1439,9 @@ Version-index record in `53329ef`
 
 ### Delivered
 
-`3d9a9dd` (2026-08-26)
+`27df2e2` (2026-08-26)
 
-Version-index record in `3d9a9dd`
+Version-index record in `27df2e2`
 
 <a id="change-15"></a>
 
@@ -1483,9 +1483,9 @@ Version-index record in `3d9a9dd`
 
 ### Delivered
 
-`3d9a9dd` (2026-08-26)
+`27df2e2` (2026-08-26)
 
-Version-index record in `3d9a9dd`
+Version-index record in `27df2e2`
 
 <a id="change-16"></a>
 
@@ -1535,9 +1535,9 @@ Version-index record in `3d9a9dd`
 
 ### Delivered
 
-`3d9a9dd` (2026-08-26)
+`27df2e2` (2026-08-26)
 
-Version-index record in `3d9a9dd`
+Version-index record in `27df2e2`
 
 <a id="change-17"></a>
 
@@ -1571,9 +1571,9 @@ Version-index record in `3d9a9dd`
 
 ### Delivered
 
-`3d9a9dd` (2026-08-26)
+`27df2e2` (2026-08-26)
 
-Version-index record in `3d9a9dd`
+Version-index record in `27df2e2`
 
 <a id="change-18"></a>
 
@@ -1616,9 +1616,9 @@ Version-index record in `3d9a9dd`
 
 ### Delivered
 
-`3d9a9dd` (2026-08-26)
+`27df2e2` (2026-08-26)
 
-Version-index record in `3d9a9dd`
+Version-index record in `27df2e2`
 
 <a id="change-19"></a>
 
@@ -1680,7 +1680,7 @@ Historical work record
 
 ### Delivered
 
-`3d9a9dd` (2026-08-26)
+`27df2e2` (2026-08-26)
 
 <a id="change-20"></a>
 
@@ -1730,9 +1730,9 @@ Historical work record
 
 ### Delivered
 
-`ea58bc9` (2026-08-26)
+`cb647a8` (2026-08-26)
 
-Version-index record in `ea58bc9`
+Version-index record in `cb647a8`
 
 <a id="change-21"></a>
 
@@ -1783,9 +1783,9 @@ Version-index record in `ea58bc9`
 
 ### Delivered
 
-`ea58bc9` (2026-08-26)
+`cb647a8` (2026-08-26)
 
-Version-index record in `ea58bc9`
+Version-index record in `cb647a8`
 
 <a id="change-22"></a>
 <a id="v37--complete-private-tailscale-connection-setup"></a>
@@ -1822,9 +1822,9 @@ Version-index record in `ea58bc9`
 
 ### Delivered
 
-`ea58bc9` (2026-08-26)
+`cb647a8` (2026-08-26)
 
-`ea58bc9`
+`cb647a8`
 
 <a id="change-23"></a>
 
@@ -1882,7 +1882,7 @@ Historical work record
 
 ### Delivered
 
-`ea58bc9` (2026-08-26)
+`cb647a8` (2026-08-26)
 
 <a id="change-24"></a>
 <a id="v35--unambiguous-clean-device-openclaw-setup"></a>
@@ -1913,9 +1913,9 @@ Historical work record
 
 ### Delivered
 
-`ea58bc9` (2026-08-26)
+`cb647a8` (2026-08-26)
 
-`ea58bc9`
+`cb647a8`
 
 <a id="change-25"></a>
 <a id="v34--live-openclaw-status-and-in-app-setup"></a>
@@ -1943,9 +1943,9 @@ Historical work record
 
 ### Delivered
 
-`ea58bc9` (2026-08-26)
+`cb647a8` (2026-08-26)
 
-`ea58bc9`
+`cb647a8`
 
 <a id="change-26"></a>
 <a id="v33--hidden-reminder-knowledge-and-explicit-openclaw-actions"></a>
@@ -1977,9 +1977,9 @@ Historical work record
 
 ### Delivered
 
-`ea58bc9` (2026-08-26)
+`cb647a8` (2026-08-26)
 
-`ea58bc9`
+`cb647a8`
 
 <a id="change-27"></a>
 
@@ -2021,9 +2021,9 @@ Historical work record
 
 ### Delivered
 
-`ea58bc9` (2026-08-26)
+`cb647a8` (2026-08-26)
 
-Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2026-08-26)
+Retrospective work record; retained source in `1251e1d`, `ea00a67`, `cb647a8` (2026-08-26)
 
 <a id="change-85"></a>
 
@@ -2037,7 +2037,7 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`ccc028d`
+`8e63dab`
 
 <a id="change-28"></a>
 
@@ -2054,7 +2054,7 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`e53f304` (2026-08-22)
+`5a6547a` (2026-08-22)
 
 <a id="change-29"></a>
 <a id="v30--storage-figures-next-to-each-reset-action"></a>
@@ -2076,9 +2076,9 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`e53f304` (2026-08-22)
+`5a6547a` (2026-08-22)
 
-`e53f304`
+`5a6547a`
 
 <a id="change-30"></a>
 <a id="v29--bordered-reset-rows-matching-the-folder-card-style"></a>
@@ -2098,9 +2098,9 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`e53f304` (2026-08-22)
+`5a6547a` (2026-08-22)
 
-`e53f304`
+`5a6547a`
 
 <a id="change-31"></a>
 <a id="v28--simplified-reset-rows-and-corrected-model-removal-placement"></a>
@@ -2123,9 +2123,9 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`e53f304` (2026-08-22)
+`5a6547a` (2026-08-22)
 
-`e53f304`
+`5a6547a`
 
 <a id="change-32"></a>
 <a id="v27--reset-controls-integrated-into-their-owning-sections"></a>
@@ -2147,9 +2147,9 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`e53f304` (2026-08-22)
+`5a6547a` (2026-08-22)
 
-`e53f304`
+`5a6547a`
 
 <a id="change-33"></a>
 
@@ -2179,9 +2179,9 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`e53f304` (2026-08-22)
+`5a6547a` (2026-08-22)
 
-`e53f304`, `d2a7d3e`
+`5a6547a`, `45ceec2`
 
 <a id="change-34"></a>
 
@@ -2203,7 +2203,7 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`ccc334d` (2026-08-21)
+`2c4c37f` (2026-08-21)
 
 <a id="change-35"></a>
 <a id="v24--reliable-type-only-listings-and-idle-command-pulse"></a>
@@ -2225,9 +2225,9 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`ccc334d` (2026-08-21)
+`2c4c37f` (2026-08-21)
 
-`ccc334d`
+`2c4c37f`
 
 <a id="change-36"></a>
 <a id="v23--folder-aware-retrieval-and-coordinated-interface-motion"></a>
@@ -2252,9 +2252,9 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`ccc334d` (2026-08-21)
+`2c4c37f` (2026-08-21)
 
-`ccc334d`
+`2c4c37f`
 
 <a id="change-37"></a>
 <a id="v22--evidence-backed-result-cards-and-honest-visual-search-limits"></a>
@@ -2282,9 +2282,9 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`ccc334d` (2026-08-21)
+`2c4c37f` (2026-08-21)
 
-`ccc334d`
+`2c4c37f`
 
 <a id="change-38"></a>
 <a id="v21--bounded-vector-search-visible-button-hover-states-and-clarified-semantic-image-limits"></a>
@@ -2312,9 +2312,9 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`ccc334d` (2026-08-21)
+`2c4c37f` (2026-08-21)
 
-`ccc334d`
+`2c4c37f`
 
 <a id="change-39"></a>
 <a id="v20--selectable-voice-interactions-finalized-speech-and-conversational-follow-ups"></a>
@@ -2341,9 +2341,9 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`ccc334d` (2026-08-21)
+`2c4c37f` (2026-08-21)
 
-`ccc334d`
+`2c4c37f`
 
 <a id="change-40"></a>
 <a id="v19--one-light-visual-family-across-every-screen"></a>
@@ -2367,9 +2367,9 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`ccc334d` (2026-08-21)
+`2c4c37f` (2026-08-21)
 
-`ccc334d`
+`2c4c37f`
 
 <a id="change-41"></a>
 <a id="v18--light-command-interface-with-acquired-file-modules"></a>
@@ -2396,9 +2396,9 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`ccc334d` (2026-08-21)
+`2c4c37f` (2026-08-21)
 
-`ccc334d`
+`2c4c37f`
 
 <a id="change-42"></a>
 
@@ -2420,7 +2420,7 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`ccc334d` (2026-08-21)
+`2c4c37f` (2026-08-21)
 
 <a id="change-91"></a>
 
@@ -2445,7 +2445,7 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`76cc12d`, `c044bde`, `c8f84d3`, `4b5a142`, `ccc334d`
+`ff04b47`, `cba07ed`, `5b219ce`, `fea096b`, `2c4c37f`
 
 <a id="change-43"></a>
 
@@ -2468,7 +2468,7 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`54d83be` (2026-08-20)
+`82222bb` (2026-08-20)
 
 <a id="change-44"></a>
 <a id="v15--recordings-end-on-a-pause-and-send-what-was-said"></a>
@@ -2495,9 +2495,9 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`19babe8` (2026-08-20)
+`cadaa68` (2026-08-20)
 
-`19babe8`
+`cadaa68`
 
 <a id="change-45"></a>
 <a id="v14--live-waveform-and-on-screen-speech-with-no-audio-written-to-disk"></a>
@@ -2525,9 +2525,9 @@ Retrospective work record; retained source in `dfb5057`, `5da7990`, `ea58bc9` (2
 
 ### Delivered
 
-`d389a01` (2026-08-20)
+`fd8a419` (2026-08-20)
 
-`d389a01`
+`fd8a419`
 
 <a id="change-46"></a>
 
@@ -2549,7 +2549,7 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`d389a01` (2026-08-20)
+`fd8a419` (2026-08-20)
 
 <a id="change-47"></a>
 
@@ -2622,7 +2622,7 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`d389a01` (2026-08-20)
+`fd8a419` (2026-08-20)
 
 <a id="change-48"></a>
 
@@ -2643,7 +2643,7 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`d389a01` (2026-08-20)
+`fd8a419` (2026-08-20)
 
 <a id="change-49"></a>
 
@@ -2666,7 +2666,7 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`d389a01` (2026-08-20)
+`fd8a419` (2026-08-20)
 
 <a id="change-50"></a>
 
@@ -2697,7 +2697,7 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`d389a01` (2026-08-20)
+`fd8a419` (2026-08-20)
 
 <a id="change-51"></a>
 
@@ -2736,7 +2736,7 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`d389a01` (2026-08-20)
+`fd8a419` (2026-08-20)
 
 <a id="change-52"></a>
 <a id="v07--answers-stopped-repeating-details-already-shown-in-the-cards"></a>
@@ -2760,9 +2760,9 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`d389a01` (2026-08-20)
+`fd8a419` (2026-08-20)
 
-`d389a01`
+`fd8a419`
 
 <a id="change-53"></a>
 <a id="v06--plain-language-model-readiness-and-result-cards-that-survive-relaunch"></a>
@@ -2791,9 +2791,9 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`d389a01` (2026-08-20)
+`fd8a419` (2026-08-20)
 
-`d389a01`
+`fd8a419`
 
 <a id="change-54"></a>
 <a id="v05--message-timestamps-clear-conversation-and-shorter-result-cards"></a>
@@ -2815,9 +2815,9 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`d389a01` (2026-08-20)
+`fd8a419` (2026-08-20)
 
-`d389a01`
+`fd8a419`
 
 <a id="change-55"></a>
 <a id="v04--settings-reorganized-around-status-folder-access-and-privacy"></a>
@@ -2840,9 +2840,9 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`d389a01` (2026-08-20)
+`fd8a419` (2026-08-20)
 
-`d389a01`
+`fd8a419`
 
 <a id="change-56"></a>
 <a id="v03--local-routing-between-chat-clarification-and-file-search"></a>
@@ -2864,9 +2864,9 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`d389a01` (2026-08-20)
+`fd8a419` (2026-08-20)
 
-`d389a01`
+`fd8a419`
 
 <a id="change-57"></a>
 <a id="v02--focused-interface-with-crash-safe-indexing-and-folder-revocation"></a>
@@ -2886,9 +2886,9 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`f1eb446` (2026-08-20)
+`7c2ac1c` (2026-08-20)
 
-`f1eb446`
+`7c2ac1c`
 
 <a id="change-58"></a>
 
@@ -2903,7 +2903,7 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`f1eb446` (2026-08-20)
+`7c2ac1c` (2026-08-20)
 
 <a id="change-99"></a>
 
@@ -2918,7 +2918,7 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-- `1d6ad8c`, `491acf5`, `e221dd3`, `7e7e4b4`, `866e483`, `38e911d`, `8395013`, `8c0951c`, `c988e5a`, `1b4c84d`, `d389a01`, `19babe8`, `54d83be`, `4c09d2e`, `21c6e15`, `58e9cc9`, `9767ba8`, `822bd04`, `ab0d831`, `f1eb446`
+- `718572b`, `9e7fa28`, `1c50ae1`, `e5025d2`, `4e16b21`, `d4670b4`, `9a22995`, `8e0328f`, `ea39558`, `fd8a419`, `cadaa68`, `82222bb`, `0f27f26`, `947ce84`, `7c2ac1c`
 
 <a id="change-108"></a>
 
@@ -2932,7 +2932,7 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`fa43bba`, `d624134`, `201be5f`, `9546eaa`
+`debffd4`, `21a3cca`, `4946a64`, `23007fd`
 
 <a id="change-109"></a>
 
@@ -2947,4 +2947,4 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`91e3214`, `5718905`, `d8a7918`, `8616908`, `c7ad76f`, `f5fc7a5`, `dc58483`, `cb7ec45`, `c10a966`, `b11d6f2`, `079be3b`
+`91e3214`, `5718905`, `d8a7918`, `8616908`, `c7ad76f`, `f5fc7a5`, `dc58483`, `cb7ec45`, `c10a966`, `a76d54d`, `541805e`
