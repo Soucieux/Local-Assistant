@@ -316,7 +316,7 @@ Local Assistant and OpenClaw Connector advance to v6.4/build 64; the Connector's
 - The set replaced the v6.3 artifacts at the project root, where the application launched, stayed running for ten seconds without a crash report, and quit on request.
 - On 2026-10-05 the owner chose the Mac library in the delivered app and confirmed that selecting the model folder and voice input work; the app verified all 23 model files at the library's paths.
 - The replaced v6.3 set and the 23 model links in the sandbox's earlier Models folder were moved to the Trash with approval on 2026-10-05.
-- Delivered uncommitted on 2026-10-05, then committed as `a7e32ef`, with this citation after it.
+- Delivered uncommitted on 2026-10-05, then committed as `e43fce6`, including this citation.
 
 <a id="readme-structure"></a>
 
@@ -376,7 +376,7 @@ All 43 Connector tests passed.
 
 - The set then replaced the v6.2 artifacts at the project root, where it passed the same identity, signature, offline-boundary and disk-image checks with its kit matching this source; the application launched from there, stayed running, quit on request, and left no crash report.
 - The owner moved the replaced v6.2 set to the Trash before the new set was copied in.
-- Delivered uncommitted on 2026-10-02, then committed as `0f698c2`, with this record after it, and published to the public repository the same day.
+- Delivered uncommitted on 2026-10-02, then committed as `0e66c4b`, including this record, and published to the public repository the same day.
 
 <a id="v6-2-build-62"></a>
 
@@ -405,7 +405,7 @@ All 43 Connector tests passed, including the check that every module a shipped k
 
 - The set then replaced the v6.1 artifacts at the project root, where it passed the same identity, signature, offline-boundary and disk-image checks with its kit matching the committed source; the application launched from there, stayed running, quit on request, and left no crash report.
 - Once those checks passed, the replaced v6.1 set and the llama.cpp build intermediates under `Vendor/`, which the next release build recreates, were moved to the Trash with approval.
-- Delivered uncommitted, then committed as `8bfc728` and published to the public repository on 2026-10-02.
+- Delivered uncommitted, then committed as `6abe472` and published to the public repository on 2026-10-02.
 
 <a id="v6-1-build-61"></a>
 
@@ -443,7 +443,7 @@ All 43 Connector tests passed, and the check that every module a shipped kit fil
 
 - The set then replaced the v6.0 artifacts at the project root, where it passed the same identity, signature, offline-boundary and disk-image checks; the application launched from there, stayed running, quit on request, and left no crash report.
 - The replaced v6.0 set is kept as a recovery copy outside the project until it is moved to the Trash.
-- Delivered uncommitted, then committed as `540c2e1` and published to the public repository on 2026-10-01.
+- Delivered uncommitted, then committed as `8ebac80` and published to the public repository on 2026-10-01.
 
 <a id="v6-0-build-60"></a>
 
@@ -477,7 +477,7 @@ All 43 Connector tests passed, including the check that every module a shipped k
 
 - All 26 files in the Connector's embedded kit match their committed OpenClaw source byte for byte.
 - The replaced v5.9 set is kept as a recovery copy outside the project until its removal is approved.
-- Committed as `3194c65` and published to the public repository on 2026-09-27.
+- Committed as `e8d6b23` and published to the public repository on 2026-09-27.
 
 <a id="v5-9-build-59"></a>
 
@@ -508,7 +508,7 @@ The offline Release build produced the signed v5.9/build 59 main application, th
 ### Delivered
 
 - The replaced v5.8 set, kept as a recovery copy outside the project until these checks passed, was then moved to the Trash with approval, together with the llama.cpp build intermediates under `Vendor/`, which the next release build recreates.
-- Delivered uncommitted and recorded in `33ccd0b`; the public mirror still carries v5.8.
+- Delivered uncommitted and recorded in `e8d6b23`; the public mirror still carries v5.8.
 
 <a id="script-headers"></a>
 
@@ -614,7 +614,7 @@ The offline Release build produced the signed v5.8/build 58 main application, th
 
 ### Delivered
 
-- The source was delivered uncommitted and recorded in `6c2f551` and `d86e626`; the build is recorded in `da3e6f9`, and the public mirror was published from it on 2026-09-24, its tip `26a11b1` matching this folder's tree and commit sequence.
+- The source was delivered uncommitted and recorded in `f8c0afc`; the build is recorded in `ee94356`, and the public mirror was published from it on 2026-09-24, its tip `26a11b1` matching this folder's tree and commit sequence.
 
 <a id="openclaw-kit-shared-config"></a>
 
@@ -756,7 +756,7 @@ Source change only. A kit built from this source was confirmed to carry the pack
 
 146 macOS test cases and all 40 Connector tests pass against this source; the Debug test cache was removed afterwards so the project root holds only the delivered build.
 
-Not established by this build: the applications were not launched, so runtime behaviour is unverified, and the signature is ad-hoc with the hardened runtime rather than Developer ID, so the artifacts are not notarized for distribution beyond this Mac. The source was uncommitted at delivery and is recorded in `40d43c1`.
+Not established by this build: the applications were not launched, so runtime behaviour is unverified, and the signature is ad-hoc with the hardened runtime rather than Developer ID, so the artifacts are not notarized for distribution beyond this Mac. The source was uncommitted at delivery and is recorded in `bd85176`.
 
 <a id="soucieux-proprietary-license"></a>
 
@@ -812,7 +812,7 @@ Not established by this build: the applications were not launched, so runtime be
 
 ### Delivered
 
-- **Status:** Documentation changes only; initially delivered uncommitted and recorded in `3a5bd2c`. Existing application versions, artifacts, and deployment state are unchanged.
+- **Status:** Documentation changes only; initially delivered uncommitted and recorded in `030b8b0`. Existing application versions, artifacts, and deployment state are unchanged.
 
 <a id="change-1"></a>
 <a id="readability-maintenance"></a>
@@ -845,7 +845,7 @@ Local documentation changes; initially delivered uncommitted and recorded in thi
 
 ### Delivered
 
-Local documentation update; initially delivered uncommitted and recorded in `3a5bd2c`
+Local documentation update; initially delivered uncommitted and recorded in `030b8b0`
 
 <a id="change-3"></a>
 
@@ -1099,7 +1099,7 @@ Historical work record
 
 ### Delivered
 
-`e63b486`, `5172de1`
+`0d6fcec`, `4a03fa8`
 
 <a id="change-9"></a>
 
@@ -1121,7 +1121,7 @@ Historical work record
 
 ### Delivered
 
-`0143e20`, `097ddbe`, `1f1cc86`, `10d3831`, `c305aa7`, `cb3c2f0`
+`a03b85d`, `8e97b28`, `d7a9ee3`, `0a0a968`
 
 <a id="change-10"></a>
 
@@ -1269,7 +1269,7 @@ Seven end-to-end run tests now cover the first scan, unchanged and modified file
 
 `66ae195` (2026-08-28)
 
-Version-index record in `66ae195`; related date-group work: `5bcca17`, `5a2e1bc`, `562a8f7`, `2c99ce5`, `7f82e95`, `1b5fcef`, `9add7e4`, `66ae195`
+Version-index record in `66ae195`; related date-group work: `8a8adb2`, `5069795`, `ad2bafb`, `30e6ac6`, `3573bd4`, `2f88b10`
 
 <a id="change-11"></a>
 
@@ -1328,7 +1328,7 @@ Git reconciliation: Committed the reminder/Connector and responsive-interface se
 
 ### Delivered
 
-Version-index record in `4556236` (2026-08-26); related date-group work in `dfb5057`, `5da7990`, `6185970`, `ea58bc9`, `d2cb05a`, `4ff727a`, `f5d19d1`, `f6642b5`, `ca687cb`, `407d9b5`, `863b665`, `3c33edf`, `be6ca96`, `3ffbe75`, `80003b0`, `436c130`, `7cc1ba2`, `c96c459`, `9f848ee`, `b90dd87`, `796129b`, `835964e`, `5436e43`, `4556236`, `1ea69a0`, `1c48542`, `1d7ce3c`
+Version-index record in `97c67b2` (2026-08-26); related date-group work in `dfb5057`, `5da7990`, `6185970`, `ea58bc9`, `d2cb05a`, `3c86ab5`, `fd7e699`, `bdaaa32`, `fd04bad`, `fb23daf`, `0aa61c2`, `d5a05f9`, `3d9a9dd`, `f1fdc92`, `53329ef`, `8a1b9d6`, `f314715`, `8b687f7`, `7a6fb00`, `af78bb9`, `58771b6`, `c2a9132`, `c8189cd`
 
 <a id="change-12"></a>
 
@@ -1361,9 +1361,9 @@ Version-index record in `4556236` (2026-08-26); related date-group work in `dfb5
 
 ### Delivered
 
-`9f848ee` (2026-08-26)
+`8b687f7` (2026-08-26)
 
-Version-index record in `9f848ee`
+Version-index record in `8b687f7`
 
 <a id="change-13"></a>
 
@@ -1398,9 +1398,9 @@ Version-index record in `9f848ee`
 
 ### Delivered
 
-`436c130` (2026-08-26)
+`53329ef` (2026-08-26)
 
-Version-index record in `436c130`
+Version-index record in `53329ef`
 
 <a id="change-14"></a>
 
@@ -1439,9 +1439,9 @@ Version-index record in `436c130`
 
 ### Delivered
 
-`be6ca96` (2026-08-26)
+`3d9a9dd` (2026-08-26)
 
-Version-index record in `be6ca96`
+Version-index record in `3d9a9dd`
 
 <a id="change-15"></a>
 
@@ -1483,9 +1483,9 @@ Version-index record in `be6ca96`
 
 ### Delivered
 
-`be6ca96` (2026-08-26)
+`3d9a9dd` (2026-08-26)
 
-Version-index record in `be6ca96`
+Version-index record in `3d9a9dd`
 
 <a id="change-16"></a>
 
@@ -1535,9 +1535,9 @@ Version-index record in `be6ca96`
 
 ### Delivered
 
-`be6ca96` (2026-08-26)
+`3d9a9dd` (2026-08-26)
 
-Version-index record in `be6ca96`
+Version-index record in `3d9a9dd`
 
 <a id="change-17"></a>
 
@@ -1571,9 +1571,9 @@ Version-index record in `be6ca96`
 
 ### Delivered
 
-`be6ca96` (2026-08-26)
+`3d9a9dd` (2026-08-26)
 
-Version-index record in `be6ca96`
+Version-index record in `3d9a9dd`
 
 <a id="change-18"></a>
 
@@ -1616,9 +1616,9 @@ Version-index record in `be6ca96`
 
 ### Delivered
 
-`be6ca96` (2026-08-26)
+`3d9a9dd` (2026-08-26)
 
-Version-index record in `be6ca96`
+Version-index record in `3d9a9dd`
 
 <a id="change-19"></a>
 
@@ -1680,7 +1680,7 @@ Historical work record
 
 ### Delivered
 
-`be6ca96` (2026-08-26)
+`3d9a9dd` (2026-08-26)
 
 <a id="change-20"></a>
 
@@ -2947,4 +2947,4 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 
 ### Delivered
 
-`91e3214`, `5718905`, `07d7ceb`, `f3fc64a`, `581035e`, `d20293e`, `2dd4e2d`, `bd87b98`, `ce02eec`, `6c60750`, `b11d6f2`, `079be3b`
+`91e3214`, `5718905`, `d8a7918`, `8616908`, `c7ad76f`, `f5fc7a5`, `dc58483`, `cb7ec45`, `c10a966`, `b11d6f2`, `079be3b`
