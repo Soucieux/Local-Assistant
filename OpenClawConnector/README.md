@@ -70,32 +70,40 @@ Finish in Local Assistant:
 
 Verification performs a real complete read-only snapshot and fetches the authenticated A2A v1.0
 Agent Card through temporary tunnels. A green confirmation appears above the verification button
-only after Calendar-unchanged proof and the exact loopback JSON-RPC interface both pass. The tunnel
-closes, but the setup app remains open until the user closes it.
+only after Calendar-unchanged proof and the exact loopback JSON-RPC interface both pass.
+
+The tunnel closes, but the setup app remains open until the user closes it.
 
 The setup workbench uses full-width location banners to distinguish Mac and server actions. Wide
 cards place short instructions beside their fields or actions, while narrow windows return to one
-ordered column. Required actions use filled semantic controls; supporting, update, and destructive
-actions retain distinct bordered treatments.
+ordered column.
+
+Required actions use filled semantic controls; supporting, update, and destructive actions retain
+distinct bordered treatments.
 
 The Connector maps common SSH failures to a specific safe cause—host-key mismatch, rejected public
 key, unresolved address, refused connection, timeout, or unreachable network—without displaying raw
-OpenSSH output. A successful setup followed by a later refresh failure does not mean setup must be
-repeated: the last complete cache remains intact and the failed operation can be retried.
+OpenSSH output.
 
-The installed per-user `launchd` job is one-shot. A queued app request launches it immediately,
-and fixed calendar checks allow a missed interval to run after wake. The Connector reads the
-non-secret schedule published by Local Assistant and contacts OpenClaw only when the chosen
-interval is due. Its newest scheduled response waits in the spool until Local Assistant validates,
-embeds, and transactionally commits it. A failed synchronization never replaces the last complete
-cache or RAG index.
+A successful setup followed by a later refresh failure does not mean setup must be repeated: the
+last complete cache remains intact and the failed operation can be retried.
 
-**Remove Connector Data…** requires confirmation. It stops and removes the one-shot job, deletes
-the exact Connector Application Support directory (including the runtime, SSH identity,
-configuration, and checkpoint), deletes the Connector's two exact Keychain entries, and clears
-pending spool lanes. It does not delete Local Assistant, indexed files, conversation history, or
-the last committed reminder cache and RAG index. Deleting either application bundle by itself does
-not delete Keychain entries, which is why cleanup is an explicit in-app action.
+The installed per-user `launchd` job is one-shot. A queued app request launches it immediately, and
+fixed calendar checks allow a missed interval to run after wake.
+
+The Connector reads the non-secret schedule published by Local Assistant and contacts OpenClaw only
+when the chosen interval is due. Its newest scheduled response waits in the spool until Local
+Assistant validates, embeds, and transactionally commits it.
+
+A failed synchronization never replaces the last complete cache or RAG index.
+
+**Remove Connector Data…** requires confirmation. It stops and removes the one-shot job, deletes the
+exact Connector Application Support directory (including the runtime, SSH identity, configuration,
+and checkpoint), deletes the Connector's two exact Keychain entries, and clears pending spool lanes.
+
+It does not delete Local Assistant, indexed files, conversation history, or the last committed
+reminder cache and RAG index. Deleting either application bundle by itself does not delete Keychain
+entries, which is why cleanup is an explicit in-app action.
 
 </details>
 
@@ -124,7 +132,9 @@ from the server installer.
 
 Local Assistant shows the exact spool path in Settings. Replace the example server address and the
 quoted spool placeholder below; adjust port `22` only when the existing SSH service uses another
-port. Run the command without editing a source or configuration file:
+port.
+
+Run the command without editing a source or configuration file:
 
 ```zsh
 .venv/bin/local-assistant-connector configure \
@@ -138,10 +148,11 @@ port. Run the command without editing a source or configuration file:
 .venv/bin/local-assistant-connector set-agent-token
 ```
 
-Each token command displays a non-echoing prompt. The first credential can reach only the
-read-only reminder snapshot plugin. The second authenticates the private A2A route and its
-delegated OpenClaw agent call and carries OpenClaw's normal tool authority. Neither credential is
-written to configuration, the spool, a command line, or the repository.
+Each token command displays a non-echoing prompt. The first credential can reach only the read-only
+reminder snapshot plugin. The second authenticates the private A2A route and its delegated OpenClaw
+agent call and carries OpenClaw's normal tool authority.
+
+Neither credential is written to configuration, the spool, a command line, or the repository.
 
 Run one queue pass with:
 
@@ -151,8 +162,9 @@ Run one queue pass with:
 
 Use `status` to read the non-secret health document and `verify` to require one authenticated
 complete reminder snapshot. `setup-state` prints reusable public values and credential-presence
-booleans only. `forget` deletes the Connector's exact local data and two Keychain entries. The
-source CLI deliberately has no persistent run command.
+booleans only. `forget` deletes the Connector's exact local data and two Keychain entries.
+
+The source CLI deliberately has no persistent run command.
 
 ## Local checks
 
@@ -162,11 +174,13 @@ source CLI deliberately has no persistent run command.
 
 The suite currently contains 43 tests.
 
-Release evidence stays attached to the release that produced it. The v4.8 release passed all 39
-Connector tests it then contained, standalone Swift type checking, the clean packaged runtime
-build, strict project-root, installed, and mounted signature checks, and responsive
-installed-screen inspection at normal and full-screen widths. Its disk image contains no saved
-server values or credentials; those remain outside the application bundle in Connector Application
-Support and macOS Keychain.
+Release evidence stays attached to the release that produced it.
+
+The v4.8 release passed all 39 Connector tests it then contained, standalone Swift type checking,
+the clean packaged runtime build, strict project-root, installed, and mounted signature checks, and
+responsive installed-screen inspection at normal and full-screen widths.
+
+Its disk image contains no saved server values or credentials; those remain outside the application
+bundle in Connector Application Support and macOS Keychain.
 
 </details>

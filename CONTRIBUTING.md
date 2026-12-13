@@ -22,10 +22,12 @@ public repository.
   user action.
 - Keep CloudBase reminders as hidden, read-only local knowledge. Local Assistant must not add,
   update, complete, reschedule, or remove a remote reminder itself.
-- Keep outbound work in the separate, opt-in OpenClaw Connector. For an inferred reminder mutation,
-  keep confirmation in the assistant conversation and send only the exact confirmed request. Keep
-  explicit standalone `OpenClaw` or `Open Claw` as the outbound gate for non-reminder requests.
-  Never attach cached reminders, indexed files, or conversation history.
+- Keep outbound work in the separate, opt-in OpenClaw Connector.
+  - For an inferred reminder mutation, keep confirmation in the assistant conversation and send only
+    the exact confirmed request.
+  - Keep explicit standalone `OpenClaw` or `Open Claw` as the outbound gate for non-reminder
+    requests.
+  - Never attach cached reminders, indexed files, or conversation history.
 - Preserve the Connector's narrow security boundary: its documented pinned SSH tunnel, loopback
   Gateway destination, Keychain credentials, and owner-only spool must not migrate into the main
   app.
@@ -66,9 +68,9 @@ Local Assistant uses a marketing version and an integer build number:
 - Write versions as `v<major>.<minor>`, with one minor digit from `0` through `9`. After `v0.9`
   comes `v1.0`.
 - Derive the build as `major x 10 + minor`; for example, `v5.4` uses build `54`.
-- Advance both values together for every change except a documentation-only one. Documentation
-  corrections, history reconciliation, configuration prose, an unchanged clean rebuild, and
-  artifact relocation do not by themselves require a new version.
+- Advance both values together for every change except a documentation-only one.
+  - Documentation corrections, history reconciliation, configuration prose, an unchanged clean
+    rebuild, and artifact relocation do not by themselves require a new version.
 - Keep source metadata, packaged artifacts, and documentation on the same version and build. Never
   relabel an existing signed or distributed artifact as a newer release.
 - Record source implementation, tests, builds, installation, deployment, and publication as

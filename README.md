@@ -594,9 +594,10 @@ These boundaries are product requirements rather than optional settings:
 - **No application network access.** The signed application must not have network client or server
   entitlements.
 - **No runtime downloads.** Required models and frameworks must already exist on the destination
-  Mac. Dependency code that could download or observe the network is removed from the vendored
-  source and the removal is verified during preparation, so the guarantee does not rest on a
-  configuration flag.
+  Mac.
+  - Dependency code that could download or observe the network is removed from the vendored source
+    and the removal is verified during preparation, so the guarantee does not rest on a
+    configuration flag.
 - **Read-only source access.** Folder bookmarks are application-scoped and request read-only access.
 - **Explicit authorization.** The application can read only folders selected through the macOS
   folder picker and allowed by the operating system.
