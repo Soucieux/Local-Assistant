@@ -16,13 +16,15 @@ Every change to Local Assistant, newest first, in one shape: the summary from th
   - The LangGraph SDK's v3 streaming client, 0.4.0 to 0.4.5, put a thread or assistant identifier
     into a request path unencoded, so a crafted identifier could send an authenticated GET request
     to another path on the same server; `RemoteGraph` hands it a thread identifier.
-- **Exposure:** none. `workflow.py` builds the Connector's graph with `StateGraph` and keeps its
-  state with `SqliteSaver`; nothing imports `RemoteGraph` or `langgraph_sdk`, and the Connector
-  talks only to the OpenClaw Gateway through its SSH tunnel, never to a LangGraph server.
+- **Exposure:** none.
+  - `workflow.py` builds the Connector's graph with `StateGraph` and keeps its state with
+    `SqliteSaver`; nothing imports `RemoteGraph` or `langgraph_sdk`, and the Connector talks only to
+    the OpenClaw Gateway through its SSH tunnel, never to a LangGraph server.
 - **Fix:** both files pin `langgraph==1.2.14`, the first release that requires langgraph-sdk 0.4.6
   or newer.
   - langgraph 1.2.11 accepted any SDK from 0.4.2, so an environment that already held an affected
-    SDK kept it; a fresh install chose a fixed one. With this pin, every install moves off it.
+    SDK kept it; a fresh install chose a fixed one.
+  - With this pin, every install moves off it.
 - **Release:** Local Assistant and OpenClaw Connector advance to v6.7/build 67, and the Connector
   runtime to v1.9.3; the main application's source is otherwise unchanged.
 - **Connector guide:** its current-release list now names v6.7/build 67 and runtime v1.9.3.
@@ -106,7 +108,8 @@ Every change to Local Assistant, newest first, in one shape: the summary from th
 
 ### Added
 
-- **Open Settings.** For a missing model, the error alert shows **Open Settings** beside **Done**; it opens Settings, where Models says whether the folder or a model needs attention. Every other error keeps **Done** alone.
+- **Open Settings.** For a missing model, the error alert shows **Open Settings** beside **Done**; it opens Settings, where Models says whether the folder or a model needs attention.
+  - Every other error keeps **Done** alone.
 
 ### Changed
 
@@ -228,8 +231,10 @@ Every change to Local Assistant, newest first, in one shape: the summary from th
 ### Changed
 
 - **Why:** the README carried every record's details in one collapsed block, with older records in an archive folder, so a reader opened the table and then searched the block, and the details had no fixed shape.
-- **Changelog:** `CHANGELOG.md` holds every record this project ever kept, newest first. An entry is its anchor, a dated heading, its summary bullets, then only the subsections it needs: Added, Changed, Fixed, Removed, Checked, Delivered.
-- **Migration:** each earlier record's labelled bullets sit under Changed, its evidence under Checked and its status under Delivered; a record over the block limit became a lead with sub-points. Every statement was carried over; none was shortened.
+- **Changelog:** `CHANGELOG.md` holds every record this project ever kept, newest first.
+  - An entry is its anchor, a dated heading, its summary bullets, then only the subsections it needs: Added, Changed, Fixed, Removed, Checked, Delivered.
+- **Migration:** each earlier record's labelled bullets sit under Changed, its evidence under Checked and its status under Delivered; a record over the block limit became a lead with sub-points.
+  - Every statement was carried over; none was shortened.
 - **Archives:** the one archived period file under `history/` were folded into the changelog in the same shape and the folder was removed.
 - **README:** the Change history table keeps the newest ten rows, each Details cell opening its entry; the details block and the earlier-history list are gone, and every link into a record now reaches the changelog.
 - **Scope:** Documentation only.
@@ -291,7 +296,8 @@ Local Assistant and OpenClaw Connector advance to v6.4/build 64; the Connector's
 
 - **Model folder.**
   - The app read its three models from a Models folder inside its sandbox container; on this Mac those files were hard links to the shared library, and an offline install made real copies there.
-  - **Settings → Models** now has **Choose Folder…**. The app keeps a read-only bookmark to the chosen folder and reads the models there, at the shared library's paths: `gguf/` for the chat and file-search models and `whisper/` for the speech model.
+  - **Settings → Models** now has **Choose Folder…**.
+    - The app keeps a read-only bookmark to the chosen folder and reads the models there, at the shared library's paths: `gguf/` for the chat and file-search models and `whisper/` for the speech model.
   - The Mac library and the library on the external SSD are both valid choices.
   - Each model is still checked against its pinned checksum, and the speech model against the installed checksum manifest, before it is used.
 - **Settings states.**
@@ -336,8 +342,8 @@ Local Assistant and OpenClaw Connector advance to v6.4/build 64; the Connector's
 ### Checked
 
 - **Evidence:** compared with the previous version, no word is removed, and the headings, anchors,
-  links, code spans, numbers and fenced samples are identical. The README layout, link and history
-  checks pass.
+  links, code spans, numbers and fenced samples are identical.
+  - The README layout, link and history checks pass.
 
 <a id="v6-3-build-63"></a>
 
@@ -354,7 +360,8 @@ The OpenClaw server setup kit embedded in the Connector now carries Local Assist
 - **Store manager imports.**
   - The kit's reminder store manager checked a new reminder for duplicates with a rule it imported from OpenClaw's synchronization package, which the kit does not ship, so on a server without the synchronizer it would refuse every new reminder at that check.
   - The rule now lives in the shared `runtime_support` package the kit already carries, and the synchronizer uses the same copy.
-- **Token.** The store manager and the reminder bridge read the CloudBase token only from the `cloudbase` section of the server's secrets file; the legacy `tencentCloudbase` section is no longer read. The server was checked on 2026-10-02 and has no such section.
+- **Token.** The store manager and the reminder bridge read the CloudBase token only from the `cloudbase` section of the server's secrets file; the legacy `tencentCloudbase` section is no longer read.
+  - The server was checked on 2026-10-02 and has no such section.
 - **Kit check.**
   - `OpenClawConnector/tests/test_server_kit.py` checked only the kit's `.py` files, so the store manager's import, inside a Python program its shell script runs, was invisible to it.
   - It now also parses every Python program embedded in a shell script the kit builder copies, the setup script included, and fails on any import the kit does not satisfy.
@@ -387,9 +394,13 @@ All 43 Connector tests passed.
 
 ### Changed
 
-The OpenClaw server setup kit embedded in the Connector now carries Local Assistant bridge v1.5.5. Local Assistant and OpenClaw Connector advance to v6.2/build 62; the main application, the Connector runtime and its companion app are unchanged, and only the embedded kit differs from v6.1.
+The OpenClaw server setup kit embedded in the Connector now carries Local Assistant bridge v1.5.5.
 
-- **Retry budget.** The shared report spool reads its retry ceiling only from `PENDING_REPORT_MAX_ATTEMPTS`. The v6.1 kit also honoured the former `AUDIT_CARD_MAX_ATTEMPTS`; the server was checked on 2026-10-02 and nothing there sets it, so the fallback is gone. The ceiling still defaults to 32 attempts.
+Local Assistant and OpenClaw Connector advance to v6.2/build 62; the main application, the Connector runtime and its companion app are unchanged, and only the embedded kit differs from v6.1.
+
+- **Retry budget.** The shared report spool reads its retry ceiling only from `PENDING_REPORT_MAX_ATTEMPTS`.
+  - The v6.1 kit also honoured the former `AUDIT_CARD_MAX_ATTEMPTS`; the server was checked on 2026-10-02 and nothing there sets it, so the fallback is gone.
+  - The ceiling still defaults to 32 attempts.
 
 ### Checked
 
@@ -417,7 +428,9 @@ All 43 Connector tests passed, including the check that every module a shipped k
 
 ### Changed
 
-The OpenClaw server setup kit embedded in the Connector now carries Local Assistant bridge v1.5.4. Local Assistant and OpenClaw Connector advance to v6.1/build 61; the main application, the Connector runtime and its companion app are unchanged, and only the embedded kit differs from v6.0.
+The OpenClaw server setup kit embedded in the Connector now carries Local Assistant bridge v1.5.4.
+
+Local Assistant and OpenClaw Connector advance to v6.1/build 61; the main application, the Connector runtime and its companion app are unchanged, and only the embedded kit differs from v6.0.
 
 - **Installer checks.**
   - `setup-server.sh` checks for the server's Ed25519 SSH host key with its other preconditions, before it installs or changes anything; the v6.0 kit found out only after reconfiguring the Gateway and SSH.
@@ -455,12 +468,15 @@ All 43 Connector tests passed, and the check that every module a shipped kit fil
 
 ### Changed
 
-The OpenClaw server setup kit embedded in the Connector now carries Local Assistant bridge v1.5.2. Local Assistant and OpenClaw Connector advance to v6.0/build 60; the main application, the Connector runtime and its companion app are unchanged, and only the embedded kit differs from v5.9.
+The OpenClaw server setup kit embedded in the Connector now carries Local Assistant bridge v1.5.2.
+
+Local Assistant and OpenClaw Connector advance to v6.0/build 60; the main application, the Connector runtime and its companion app are unchanged, and only the embedded kit differs from v5.9.
 
 - **Server settings.**
   - The kit's `config.sh` and `config.py` read `FEISHU_TARGET` and `CLOUDBASE_ENDPOINT` from an untracked `local.env` in the OpenClaw workspace, so scheduled jobs and the bridge find both without the crontab or the Gateway supplying them.
   - The v5.9 kit installed a configuration that reads neither, so running its server setup on a server that keeps them in `local.env` would have left every scheduled job without them.
-- **Installer.** `setup-server.sh` finds the CloudBase address the way the bridge will at run time: from the environment, the Gateway's `.env` or the workspace's `local.env`. A missing address stops setup before anything changes, with an instruction to add it to `local.env`.
+- **Installer.** `setup-server.sh` finds the CloudBase address the way the bridge will at run time: from the environment, the Gateway's `.env` or the workspace's `local.env`.
+  - A missing address stops setup before anything changes, with an instruction to add it to `local.env`.
 - **Store manager.** A missing CloudBase setting is named instead of reported as a connection failure.
 - **Audit list.** The shared configuration no longer lists `TOOLS.md` and `HEARTBEAT.md`, which OpenClaw 2026.9 retired, among the documents its integrity audit expects.
 
@@ -493,7 +509,8 @@ On current macOS, the application showed a smaller copy of its icon inside a lig
 
 - macOS draws that frame around an app icon whose outline does not match its own rounded square, and this artwork filled the whole canvas with rounded corners of its own.
 - Local Assistant and OpenClaw Connector advance to v5.9/build 59; the Connector's own icon, the Connector runtime, the server bridge and the runtime contract are unchanged.
-- **App icon.** The 1024-pixel master in the asset catalog is now the same artwork made full-bleed (its transparent corners filled with the cream background), clipped to the rounded square macOS draws for app icons, 824 of 1024 pixels. Every smaller size in the catalog was regenerated from it.
+- **App icon.** The 1024-pixel master in the asset catalog is now the same artwork made full-bleed (its transparent corners filled with the cream background), clipped to the rounded square macOS draws for app icons, 824 of 1024 pixels.
+  - Every smaller size in the catalog was regenerated from it.
 - **Folder icon.** The project folder's Finder icon was set from the same master.
 
 ### Checked
@@ -559,8 +576,10 @@ One batch of corrections across every first-party file. Local Assistant and Open
   - Rich-text files name their type explicitly so a mislabeled file can never be routed to that importer.
   - A local probe observed no network request from the old importer, so this is a threading and speed correction rather than a privacy one.
 - **One re-extraction.** Because the text produced for unchanged HTML files changes, the extraction version rises to 3 and every indexed file is re-extracted once on the next indexing run.
-- **Offline audit.** The last `file | grep -q` pipeline in the offline-boundary audit is replaced by the shell match the rest of the script uses. Under `pipefail` that pipeline could skip a bundled binary instead of auditing it, which is the failure the script's own comment warns about.
-- **Setup wording.** The existing-installation screen said every release needs one server update for A2A. It now says a fresh server setup ZIP is needed only when the server was set up from an older release.
+- **Offline audit.** The last `file | grep -q` pipeline in the offline-boundary audit is replaced by the shell match the rest of the script uses.
+  - Under `pipefail` that pipeline could skip a bundled binary instead of auditing it, which is the failure the script's own comment warns about.
+- **Setup wording.** The existing-installation screen said every release needs one server update for A2A.
+  - It now says a fresh server setup ZIP is needed only when the server was set up from an older release.
 
 **Simplified without changing behavior**
 
@@ -600,7 +619,8 @@ One batch of corrections across every first-party file. Local Assistant and Open
 
 ### Checked
 
-- **Tests.** Eleven cases were added for tag grouping, the discarded snapshot, and HTML extraction. Repeated fixtures in the reminder spool, folder indexing, and Connector service tests became helpers, and one statement-cache test was renamed because batched lookups are deliberately not cached.
+- **Tests.** Eleven cases were added for tag grouping, the discarded snapshot, and HTML extraction.
+  - Repeated fixtures in the reminder spool, folder indexing, and Connector service tests became helpers, and one statement-cache test was renamed because batched lookups are deliberately not cached.
 
 155 macOS test cases and all 43 Connector tests pass against this source from a Debug build kept outside the project; the index-activity and indexing-decision script checks pass; and the Connector companion sources type-check with the build script's settings.
 
@@ -631,9 +651,11 @@ The offline Release build produced the signed v5.8/build 58 main application, th
   - On a server whose workspace was older than that configuration, the previous kit installed the
     bridge without it, so the bridge failed at import and setup stopped with only a readiness
     timeout.
-- **Setup:** The kit now carries Local Assistant bridge v1.5.1. Its installer checks for a CloudBase
-  endpoint before it changes anything and says how to supply one. The bridge cannot serve a
-  reminder request without an endpoint, and the earlier installer reported that only as a timeout.
+- **Setup:** The kit now carries Local Assistant bridge v1.5.1.
+  - Its installer checks for a CloudBase endpoint before it changes anything and says how to supply
+    one.
+  - The bridge cannot serve a reminder request without an endpoint, and the earlier installer
+    reported that only as a timeout.
 - **Guard:** `OpenClawConnector/tests/test_server_kit.py` fails whenever a file the kit ships
   imports a module the kit leaves out. A standalone checkout cannot build the kit, so it skips them.
 - **Release alignment:** Local Assistant and OpenClaw Connector both advance to v5.7/build 57. Only
@@ -665,13 +687,13 @@ The full macOS test suite passed, 146 test cases, and all 43 Connector tests pas
 ### Changed
 
 - **Identity:** The application icon now depicts a private conversation core linked by a local-only
-  teal ring to documents, voice input, and reminders. Those are the app's actual local capabilities,
-  rather than a generic assistant mark.
+  teal ring to documents, voice input, and reminders.
+  - Those are the app's actual local capabilities, rather than a generic assistant mark.
 - **Source:** The complete macOS asset catalog was regenerated from the approved transparent master
   at every standard and Retina size from 16 through 1024 pixels.
-- **Release alignment:** Local Assistant and OpenClaw Connector both advance to v5.6/build 56. The
-  Connector keeps its separate existing artwork; only its version moves so the two applications
-  remain an accepted pair.
+- **Release alignment:** Local Assistant and OpenClaw Connector both advance to v5.6/build 56.
+  - The Connector keeps its separate existing artwork; only its version moves so the two
+    applications remain an accepted pair.
 - **Scope:** No assistant, retrieval, reminder, voice, storage, Connector, or privacy behavior
   changed.
 
@@ -702,8 +724,8 @@ The full macOS test suite passed.
   [contribution guide](https://github.com/ggml-org/llama.cpp/blob/master/CONTRIBUTING.md) and
   [agent instructions](https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md).
 - The prepared `Vendor` tree is recreated from pinned revisions and is not part of the repository,
-  so both links resolved for no reader of the public repository. Only a checkout that had already
-  run the preparation script could follow them.
+  so both links resolved for no reader of the public repository.
+  - Only a checkout that had already run the preparation script could follow them.
 - The second label also named the wrong destination.
   - The preserved file is upstream's agent instruction document under a local name, kept that way so
     no nested instruction file sits in a project folder.
@@ -756,7 +778,9 @@ Source change only. A kit built from this source was confirmed to carry the pack
 
 146 macOS test cases and all 40 Connector tests pass against this source; the Debug test cache was removed afterwards so the project root holds only the delivered build.
 
-Not established by this build: the applications were not launched, so runtime behaviour is unverified, and the signature is ad-hoc with the hardened runtime rather than Developer ID, so the artifacts are not notarized for distribution beyond this Mac. The source was uncommitted at delivery and is recorded in `cdd6e61`.
+Not established by this build: the applications were not launched, so runtime behaviour is unverified, and the signature is ad-hoc with the hardened runtime rather than Developer ID, so the artifacts are not notarized for distribution beyond this Mac.
+
+The source was uncommitted at delivery and is recorded in `cdd6e61`.
 
 <a id="soucieux-proprietary-license"></a>
 
@@ -789,8 +813,8 @@ Not established by this build: the applications were not launched, so runtime be
   private repository workflow; no private governance file was copied into the public subtree.
 - Set the public GitHub repository description to a newcomer-friendly summary that highlights
   offline privacy, local chat, read-only file search, OCR, voice input, hybrid RAG, reminder
-  knowledge, and the optional isolated Connector. Confirmed the saved value through GitHub's
-  repository API.
+  knowledge, and the optional isolated Connector.
+  - Confirmed the saved value through GitHub's repository API.
 
 ### Delivered
 
@@ -868,7 +892,8 @@ returned statements have their bindings cleared so a cached insert cannot pin th
 - The cache holds only the 46 fixed statements: SQL whose placeholder count follows the query is prepared per call, because caching it by text would add a permanent entry for every distinct width.
 - A re-indexed file now rebinds one delete statement for all of its vectors, each removed file's activity row commits together with the parent run summary it advances, and a monitoring burst's events commit together, so an interrupted run cannot leave those records disagreeing.
 - Renamed `activityOrderingNudgeSeconds` to `activityOrderingNudgesPerSecond` because it is a divisor producing microsecond offsets, and moved the bullet glyph to the shared text constants now that a Settings view reuses it.
-- The per-file run-summary write for unchanged files was deliberately kept, because that write is what keeps an interrupted run's counts accurate. 146 macOS test cases and all 40 Connector tests pass;
+- The per-file run-summary write for unchanged files was deliberately kept, because that write is what keeps an interrupted run's counts accurate.
+  - 146 macOS test cases and all 40 Connector tests pass;
 - the three added statement-reuse cases were each confirmed to fail when the reuse code is deliberately broken.
 - The clean offline Release build produced signed v5.4/build 54 applications and a rebuilt disk image that replace the v5.2 artifacts at the project root;
 - both bundles pass a strict deep signature check, the signed-app offline-boundary audit passes with only the four expected entitlements and no network entitlement, and the disk image verifies its checksum and mounts with both applications at v5.4/build 54.
@@ -892,18 +917,20 @@ A full re-read of both project READMEs after that install also corrected a stale
 
 Those statements run once per user query, not once per file.
 
-- Rebinds one delete statement for every vector belonging to a re-indexed file. A document deletes
-  one vector per extracted passage, and each of those deletions previously checked out its own
-  statement.
-- Commits a removed file's activity row together with the parent run summary it advances. The two
-  rows describe the same completed item, so a run that stops mid-scan can no longer show the file
-  recorded in one and not counted in the other. It also halves that step's durable writes.
+- Rebinds one delete statement for every vector belonging to a re-indexed file.
+  - A document deletes one vector per extracted passage, and each of those deletions previously
+    checked out its own statement.
+- Commits a removed file's activity row together with the parent run summary it advances.
+  - The two rows describe the same completed item, so a run that stops mid-scan can no longer show
+    the file recorded in one and not counted in the other.
+  - It also halves that step's durable writes.
 - Appends a monitoring burst's events in one commit, so retained history never shows a scheduled
   update without the detected change that triggered it.
 - Renames `activityOrderingNudgeSeconds` to `activityOrderingNudgesPerSecond`. It is used as a
   divisor that produces microsecond offsets, so the previous suffix named the wrong unit.
-- Moves the bullet glyph to the shared text constants. A Settings view began reusing it, and it was
-  scoped under the Markdown constants that only the response parser and renderer own.
+- Moves the bullet glyph to the shared text constants.
+  - A Settings view began reusing it, and it was scoped under the Markdown constants that only the
+    response parser and renderer own.
 - Leaves the per-file run-summary write in place for unchanged files. That write is what keeps an
   interrupted run's counts accurate, and reusing its statement already removes the repeated work.
 - Advances Local Assistant and OpenClaw Connector to v5.4 build 54. No Connector source changed; its
@@ -927,13 +954,16 @@ Both applications are installed on this Mac and the Connector's existing-setup u
 
 <summary>Detailed build, test, privacy, and release evidence</summary>
 
-- **Source implementation:** **v5.4 status:** Complete; **Meaning:** Local Assistant and OpenClaw Connector advance to v5.4/build 54. Connector runtime v1.9.0, server bridge v1.4.0, and runtime contract v3 are unchanged because no wire contract changed, and no Connector source changed in this release.
+- **Source implementation:** **v5.4 status:** Complete; **Meaning:** Local Assistant and OpenClaw Connector advance to v5.4/build 54.
+  - Connector runtime v1.9.0, server bridge v1.4.0, and runtime contract v3 are unchanged because no wire contract changed, and no Connector source changed in this release.
 - **Documentation:** **v5.4 status:** Complete; **Meaning:** Records v5.4/build 54 here and in the repository README, including the signed build, the installed-Mac launch-agent verification, and the checks that were not repeated.
 - **Release build:**
   - **v5.4 status:** Complete; **Meaning:** The clean offline Release build produced `Local Assistant.app` and `OpenClaw Connector.app` at v5.4/build 54 with a rebuilt disk image, replacing the v5.2 artifacts at the project root.
   - Both bundles pass a strict deep signature check, and the `DerivedData` cache was removed so the project root is the only place the build exists.
-- **Automated tests:** **v5.4 status:** Complete; **Meaning:** 146 macOS test cases and all 40 Connector tests pass on this source. The three added cases cover statement reuse and were each confirmed to fail when the reuse code is deliberately broken.
-- **Static privacy audit:** **v5.4 status:** Complete; **Meaning:** The offline-boundary audit passes against the signed v5.4 application. It carries exactly four entitlements — sandbox, audio input, app-scope bookmarks, and user-selected read-only — with no network entitlement and no reachable network code path.
+- **Automated tests:** **v5.4 status:** Complete; **Meaning:** 146 macOS test cases and all 40 Connector tests pass on this source.
+  - The three added cases cover statement reuse and were each confirmed to fail when the reuse code is deliberately broken.
+- **Static privacy audit:** **v5.4 status:** Complete; **Meaning:** The offline-boundary audit passes against the signed v5.4 application.
+  - It carries exactly four entitlements — sandbox, audio input, app-scope bookmarks, and user-selected read-only — with no network entitlement and no reachable network code path.
 - **Interface inspection:** **v5.4 status:** Complete; **Meaning:** No copy, layout, or visual styling changed in this release, and the installed v5.4 application's screens were inspected after the upgrade.
 - **Formal verification:**
   - **v5.4 status:** Partial; **Meaning:** The corrected launchd registration is verified on this Mac.
@@ -989,15 +1019,17 @@ This documentation commit
 - Shared the inert Markdown parser and the temporary test database fixture, and named the remaining inline literals.
 - No signed build was produced; the project root retains the v5.2 applications and disk image.
 - Registers the Connector's one-shot launchd job in `~/Library/LaunchAgents` instead of a
-  `LaunchAgents` folder directly inside the home folder. Only the former is loaded automatically at
-  login, so the job stopped running after a logout and its scheduled reminder refresh went silent
-  until setup was opened again.
+  `LaunchAgents` folder directly inside the home folder.
+  - Only the former is loaded automatically at login, so the job stopped running after a logout and
+    its scheduled reminder refresh went silent until setup was opened again.
 - Unloads that job by launchd service target rather than by property-list path, so an existing
   installation registered at the superseded location is stopped and its stale file removed before
-  the corrected one is registered. Without this an update would fail to bootstrap a duplicate label.
-- Restarts the installed job when an update or re-verification fails. Both flows stop the job before
-  replacing the runtime, so a transient server failure previously left a working Connector unloaded.
-  The job is restored only when an installed runtime is actually present.
+  the corrected one is registered.
+  - Without this an update would fail to bootstrap a duplicate label.
+- Restarts the installed job when an update or re-verification fails.
+  - Both flows stop the job before replacing the runtime, so a transient server failure previously
+    left a working Connector unloaded.
+  - The job is restored only when an installed runtime is actually present.
 - Shares one inert inline-Markdown parser between the assistant document and the user bubble. The
   two copies were byte-identical, and both must strip link destinations from untrusted text.
 - Shares one temporary database fixture across the reminder and folder-indexing tests, replacing
@@ -1192,12 +1224,13 @@ Historical work record
   - Git reconciliation: Advanced Local Assistant to v4.9/build 49 and Connector runtime v1.9.0:
     testable indexing, bounded archive expansion, deterministic retrieval, safer connector spool
     recovery, split setup files, and completed constants/documentation.
-- Gives ranked file results and folder-scope matches a total order. Both previously sorted a
-  dictionary by one score key, so equally scored files could differ between launches for the same
-  request, and folder scoping could restrict results differently each time.
+- Gives ranked file results and folder-scope matches a total order.
+  - Both previously sorted a dictionary by one score key, so equally scored files could differ
+    between launches for the same request, and folder scoping could restrict results differently
+    each time.
 - Skips a connector claim filename the runtime cannot parse instead of raising out of service
-  start-up, which previously stopped every later connector run until the file was removed by hand. A
-  new focused test covers the recovery and fails without the fix.
+  start-up, which previously stopped every later connector run until the file was removed by hand.
+  - A new focused test covers the recovery and fails without the fix.
 - Replaces the eight exact connector error strings that the app and Connector matched as bare
   literals with named constants citing `constants.py` as their source of truth.
 - Routes reminder retrieval explanations, the schedule-document keys, the JSON suffix, and the POSIX
@@ -1206,9 +1239,10 @@ Historical work record
   Connector constants orphaned when A2A replaced the chat-completions transport.
 - Adds explicit access modifiers to 57 test declarations and one runtime method, and aligns the
   single outlier extension with the house convention.
-- Names the five remaining retrieval calibration numbers. The exact-name and name-contains weights
-  sat inline beside three sibling constants, and `explanation` compared against the same literal
-  `addMetadata` assigned, so the two could silently diverge; one constant now drives both.
+- Names the five remaining retrieval calibration numbers.
+  - The exact-name and name-contains weights sat inline beside three sibling constants, and
+    `explanation` compared against the same literal `addMetadata` assigned, so the two could
+    silently diverge; one constant now drives both.
 - Completes 64 documentation blocks on helpers across the reminder services, the spool service, the
   Connector model and setup view, app directories, the reminder database extension, grounded
   inference, indexing activity, and six test helpers, so every function in the project now carries
@@ -1216,23 +1250,23 @@ Historical work record
 - Holds the security-scoped read session across the Finder reveal and open calls with
   `withExtendedLifetime`, reusing the idiom already used in `FolderMonitorService`, instead of a
   trailing `_ = resolved.access` the optimizer is free to discard.
-- Removes an unreachable respawn block at the end of `drainIndexingQueue`. Its condition negated
-  both of the loop's exit conditions with no suspension point in between, so on a `@MainActor` model
-  it could never be true; the preceding `indexingWorker = nil` is what lets the next request start a
-  fresh worker.
+- Removes an unreachable respawn block at the end of `drainIndexingQueue`.
+  - Its condition negated both of the loop's exit conditions with no suspension point in between, so
+    on a `@MainActor` model it could never be true; the preceding `indexingWorker = nil` is what
+    lets the next request start a fresh worker.
 - Collapses two identical branches in the connector's claim recovery, removes redundant `case .x(_)`
   bindings in three switches, and clears the blank-line residue left by the removed
   `DesignTokens.Shadow` group.
 - Splits the two Connector files that exceeded the 800-line limit into
   `ConnectorSetupModel+Runtime.swift` and `ConnectorSetupView+Components.swift`, following the
-  existing `AssistantDatabase+*` and `SettingsView+*` pattern. Every first-party Swift file is now
-  inside the limit, with 744 lines the largest.
+  existing `AssistantDatabase+*` and `SettingsView+*` pattern.
+  - Every first-party Swift file is now inside the limit, with 744 lines the largest.
 - Advances Local Assistant and OpenClaw Connector to v4.9 build 49 and Connector runtime v1.9.0.
   Server bridge v1.4.0 and runtime contract v3 are unchanged because no wire contract changed.
 - Puts the indexing pipeline under test by depending on a new `DocumentEmbedding` protocol instead
-  of the concrete embedding service. `IndexingService` previously required a `LlamaCppRuntime` with
-  multi-gigabyte models loaded, so no focused test could construct it and its 245-line `index` could
-  not be split safely.
+  of the concrete embedding service.
+  - `IndexingService` previously required a `LlamaCppRuntime` with multi-gigabyte models loaded, so
+    no focused test could construct it and its 245-line `index` could not be split safely.
 
 Seven end-to-end run tests now cover the first scan, unchanged and modified files, removal, a
   recoverable per-file failure, a fatal model failure, and oversized-passage splitting; each was
@@ -1245,13 +1279,14 @@ Seven end-to-end run tests now cover the first scan, unchanged and modified file
   - `index` is now 47 lines and no function in the folder exceeds 50.
   - The record and progress builders moved to `IndexingService+Records.swift` so the file stays
     inside the 800-line limit.
-- Stops re-reading every indexed row for a folder on each run. `pruneItems` re-derived a stale list
-  the run had already computed in its scan pass; it now takes that list directly.
+- Stops re-reading every indexed row for a folder on each run.
+  - `pruneItems` re-derived a stale list the run had already computed in its scan pass; it now takes
+    that list directly.
 - Commits a run's opening per-file classifications in one transaction instead of one durable write
   per file, which dominated the start of a large scan.
-- Bounds decompressed ZIP entries in the Office and Pages extractors. The plain-text path already
-  capped file size, but both archive paths accumulated an entry into memory with no limit, so a
-  small container declaring an enormous entry could exhaust memory.
+- Bounds decompressed ZIP entries in the Office and Pages extractors.
+  - The plain-text path already capped file size, but both archive paths accumulated an entry into
+    memory with no limit, so a small container declaring an enormous entry could exhaust memory.
 - Derives the two vector-table widths in the SQL schema from `embeddingDimensions` rather than
   restating `1024`, so the schema cannot silently disagree with the dimension the code enforces.
 - Names the remaining bare numbers in logic code: the FSEvents coalescing latency, the connector
@@ -1298,10 +1333,12 @@ Version-index record in `8e0613a`; related date-group work: `64bba69`, `ddcfd0e`
   version checks, the offline-boundary audit, responsive installed-screen inspection, and disk-image
   verification.
 
-Git reconciliation: Committed the reminder/Connector and responsive-interface sequence documented
-  as v3.2–v4.8: private reminder knowledge, one-shot SSH Connector, setup/recovery, conversational
-  confirmation, native Markdown, A2A, and responsive settings/results. The old v3.10/build-40 label
-  was normalized to v4.0 in the later index; this is one historical release, not two.
+Git reconciliation: Committed the reminder/Connector and responsive-interface sequence documented as
+v3.2–v4.8: private reminder knowledge, one-shot SSH Connector, setup/recovery, conversational
+confirmation, native Markdown, A2A, and responsive settings/results.
+
+The old v3.10/build-40 label was normalized to v4.0 in the later index; this is one historical
+release, not two.
 
 - Simplifies the README and architecture guide around local routing, reminder RAG, the one-shot SSH
   boundary, and A2A delegation.
@@ -1322,9 +1359,9 @@ Git reconciliation: Committed the reminder/Connector and responsive-interface se
 - Advances Local Assistant and OpenClaw Connector to v4.8 build 48. Connector runtime v1.8.0 and
   server bridge v1.4.0 remain unchanged because no transport contract changed.
 - Passed all 128 macOS tests, all 39 Connector tests, all 12 OpenClaw plugin tests, and all 5 typed
-  reminder-bridge tests. The clean release build, installed and mounted version and signature
-  checks, offline-boundary audit, responsive installed-screen inspection, and disk-image
-  verification also passed.
+  reminder-bridge tests.
+  - The clean release build, installed and mounted version and signature checks, offline-boundary
+    audit, responsive installed-screen inspection, and disk-image verification also passed.
 
 ### Delivered
 
@@ -1356,8 +1393,9 @@ Version-index record in `463bcab` (2026-08-26); related date-group work in `1251
   one-request restricted SSH tunnel. No VPN, public Gateway, public HTTPS origin, or permanent
   tunnel is added.
 - Advances Local Assistant and OpenClaw Connector to v4.7 build 47, Connector runtime v1.8.0, and
-  runtime contract v3. Existing users create and run a fresh server setup ZIP once before verifying
-  the updated Connector.
+  runtime contract v3.
+  - Existing users create and run a fresh server setup ZIP once before verifying the updated
+    Connector.
 
 ### Delivered
 
@@ -1424,16 +1462,19 @@ Version-index record in `8257bac`
   privacy audit, installed processing-state inspection, mounted disk-image validation, and a real
   Connector connection check.
 - Accepts clear standalone instructions such as continue, proceed, go ahead, send it, do it, okay,
-  sure, or cancel without requiring the literal words yes or no. The embedded local LLM remains the
-  interpreter for other natural replies, while ambiguous or changed requests stay pending.
+  sure, or cancel without requiring the literal words yes or no.
+  - The embedded local LLM remains the interpreter for other natural replies, while ambiguous or
+    changed requests stay pending.
 - Centers the processing label and progress bar in the full available assistant workspace instead of
   placing them near the top of the result scroller.
 - Replaces the Connector package's vulnerable setuptools build backend with pinned Hatchling 1.27.0
   because the patched setuptools release identified by the alert is not available from the package
-  index. Editable installs and standalone packaging remain supported.
+  index.
+  - Editable installs and standalone packaging remain supported.
 - Advances Local Assistant and OpenClaw Connector to v4.5 build 45 and the Connector runtime package
-  to v1.7.0. The OpenClaw server bridge remains v1.3.0 because its read-only snapshot contract did
-  not change.
+  to v1.7.0.
+  - The OpenClaw server bridge remains v1.3.0 because its read-only snapshot contract did not
+    change.
 - Focused confirmation, dependency, packaging, release, installed-interface, and disk-image results
   are recorded in the release-status table after they run.
 
@@ -1467,17 +1508,19 @@ Version-index record in `27df2e2`
   refresh reporting Ready.
 - Replaces the reminder-mutation confirmation alert with an assistant conversation turn that repeats
   the exact pending request and asks for a yes-or-no reply.
-- Uses the embedded local LLM to classify that reply as confirm, decline, or unclear. Only the exact
-  confirmation result authorizes the pending request; unclear replies keep it pending and ask again.
+- Uses the embedded local LLM to classify that reply as confirm, decline, or unclear.
+  - Only the exact confirmation result authorizes the pending request; unclear replies keep it
+    pending and ask again.
 - Presents reminder-request failures, cancellation, and recovery guidance as assistant messages
   instead of separate dialogs. A failed mutation remains pending so the user can retry without
   reconstructing it.
-- Adds a non-secret Connector runtime contract version to the owner-only status file. Local
-  Assistant reads it again at confirmation time and directs an older runtime to **Update and Verify
-  Existing Connector** before any incompatible request is published.
+- Adds a non-secret Connector runtime contract version to the owner-only status file.
+  - Local Assistant reads it again at confirmation time and directs an older runtime to **Update and
+    Verify Existing Connector** before any incompatible request is published.
 - Advances Local Assistant and OpenClaw Connector to v4.4 build 44 and the Connector runtime package
-  to v1.6.0. The OpenClaw server bridge remains v1.3.0 because its read-only snapshot contract did
-  not change.
+  to v1.6.0.
+  - The OpenClaw server bridge remains v1.3.0 because its read-only snapshot contract did not
+    change.
 - Focused confirmation and runtime-contract tests, Connector regression tests, release building,
   installed-flow inspection, and disk-image validation are recorded in the release-status table.
 
@@ -1512,12 +1555,13 @@ Version-index record in `27df2e2`
 - Passed focused macOS and Connector regression tests, the clean offline release build,
   signed-bundle privacy and identity checks, compact and expanded installed-screen inspection, and
   mounted disk-image validation.
-- Recognizes clear reminder and to-do phrasing without requiring the user to say OpenClaw. Read-only
-  list and question requests use the complete local reminder cache and RAG index without
-  confirmation or Connector access.
+- Recognizes clear reminder and to-do phrasing without requiring the user to say OpenClaw.
+  - Read-only list and question requests use the complete local reminder cache and RAG index without
+    confirmation or Connector access.
 - Requires explicit confirmation for every reminder create, update, complete, reschedule, or remove
-  request, including requests that name OpenClaw. After confirmation, only the exact submitted text
-  and its typed authorization enter the Connector.
+  request, including requests that name OpenClaw.
+  - After confirmation, only the exact submitted text and its typed authorization enter the
+    Connector.
 - Returns every cached reminder for an all-reminders request without a presentation cap, keeps both
   current and retained History prose concise, groups cards by tag with one heading per group, and
   shows one reminder per equal-height styled card with a semantic icon, urgency, date/time, and an
@@ -1528,8 +1572,9 @@ Version-index record in `27df2e2`
 - Restores automatic submission after about two seconds of silence in both voice modes while
   preserving immediate Hold Space release.
 - Advances Local Assistant and OpenClaw Connector to v4.3 build 43 and the Connector runtime package
-  to v1.5.0. The OpenClaw server bridge remains v1.3.0 because its read-only snapshot contract did
-  not change.
+  to v1.5.0.
+  - The OpenClaw server bridge remains v1.3.0 because its read-only snapshot contract did not
+    change.
 - Focused tests, release building, signed-artifact checks, privacy audit, installed-screen
   inspection, and disk-image validation are recorded in the release-status table after they run.
 
@@ -1603,8 +1648,8 @@ Version-index record in `27df2e2`
   content-height, eliminating excess lower whitespace in its Steps 2 and 3 while retaining equal
   widths and semantic colors.
 - Replaced setup discovery's credential-value read with a bounded macOS Keychain metadata query.
-  Startup receives only presence booleans, cannot wait indefinitely for Keychain metadata, and still
-  loads a token only when an authenticated request actually needs it.
+  - Startup receives only presence booleans, cannot wait indefinitely for Keychain metadata, and
+    still loads a token only when an authenticated request actually needs it.
 - Advanced Local Assistant and OpenClaw Connector to v4.1 build 41.
 - Defined marketing-version minor numbers as `0` through `9`, with `vN.9` followed by `v(N+1).0`;
   the build number remains a separate increasing integer.
@@ -1652,9 +1697,9 @@ Version-index record in `27df2e2`
 - Added **Update and Verify Existing Connector**, which installs the current packaged runtime,
   reuses the saved SSH identity, configuration, and Keychain tokens, verifies a real complete
   snapshot, and restarts the one-shot job without asking the user to repeat setup.
-- Separated **Replace Saved Credentials** from public settings review. New tokens enter through
-  empty secure fields, move to Keychain through bounded standard input, and are cleared from Swift
-  immediately after secure handoff even if later verification fails.
+- Separated **Replace Saved Credentials** from public settings review.
+  - New tokens enter through empty secure fields, move to Keychain through bounded standard input,
+    and are cleared from Swift immediately after secure handoff even if later verification fails.
 - Added confirmed **Remove Connector Data**, which deletes the exact Connector runtime, identity,
   settings, checkpoint, launch job, pending spool lanes, and two Keychain entries while preserving
   Local Assistant and its committed reminder cache and RAG index.
@@ -1663,12 +1708,13 @@ Version-index record in `27df2e2`
   credentials and privacy, green identifies verification, and red is reserved for destructive
   cleanup.
 - Rewrote every primary step for a first-time user who knows only how to open Mac Terminal and the
-  server terminal. Required actions and completion cues remain visible; definitions, security
-  details, alternatives, internal port details, and Q&A recovery remain collapsed under the step
-  that owns them.
-- Corrected the release record to v4.0 build 40 and retained Connector runtime package v1.4.0. The
-  original applications remain stamped `3.10`, and the OpenClaw reminder bridge remains v1.3.0
-  because its server contract did not change.
+  server terminal.
+  - Required actions and completion cues remain visible; definitions, security details,
+    alternatives, internal port details, and Q&A recovery remain collapsed under the step that owns
+    them.
+- Corrected the release record to v4.0 build 40 and retained Connector runtime package v1.4.0.
+  - The original applications remain stamped `3.10`, and the OpenClaw reminder bridge remains v1.3.0
+    because its server contract did not change.
 - Passed the complete Local Assistant Xcode test target, all 32 Connector tests, all 7 OpenClaw
   plugin tests, all 5 typed reminder-bridge tests, the clean offline Release build, strict
   bundle-signature checks, the signed-app privacy audit, installed-app visual inspection, and
@@ -1766,15 +1812,16 @@ Version-index record in `cb647a8`
   account restricted to local forwarding to the exact Gateway destination, with PTY, X11, agent
   forwarding, remote forwarding, and all other destinations denied.
 - Added strict Ed25519 host-key pinning and SSH configuration rollback when `sshd` validation fails.
-- Replaced the persistent connector process with a one-shot launchd job. Queued app work launches it
-  immediately; calendar checks support two-, four-, and eight-hour reminder schedules and a missed
-  check after wake.
+- Replaced the persistent connector process with a one-shot launchd job.
+  - Queued app work launches it immediately; calendar checks support two-, four-, and eight-hour
+    reminder schedules and a missed check after wake.
 - Added scheduled snapshot handoff: the Connector fetches a complete snapshot, exits, and leaves the
   newest result in the owner-only spool until Local Assistant validates, embeds, and transactionally
   replaces the cache and RAG index.
 - Preserved the prior complete cache on every fetch, validation, embedding, or database failure and
-  visibly marks reminder knowledge as potentially outdated. Missing IDs in a successful complete
-  snapshot are deleted locally without `updatedAt` fields or tombstones.
+  visibly marks reminder knowledge as potentially outdated.
+  - Missing IDs in a successful complete snapshot are deleted locally without `updatedAt` fields or
+    tombstones.
 - Rewrote the seven-step in-app guide and its collapsed Q&A troubleshooting around the real SSH
   flow, clean-device assumptions, public-key and ZIP transfer, server-owner boundary, host-key
   verification, one-shot scheduling, and stale-cache behavior.
@@ -1859,16 +1906,18 @@ Version-index record in `cb647a8`
 - Passed the clean Release compilation, signed-bundle offline audit, connector signature and icon
   checks, embedded-payload check, and disk-image checksum.
 - Replaced the automatically generated server ZIP with a **Create Server Setup ZIP…** action inside
-  Local Assistant. The user chooses the destination, and the app explains that it packages versioned
-  server runtime files locally without downloading content or adding credentials.
+  Local Assistant.
+  - The user chooses the destination, and the app explains that it packages versioned server runtime
+    files locally without downloading content or adding credentials.
 - Kept **Set up the OpenClaw server** and **Set up the local companion** as the two location
   boundaries.
   - Every setup card now uses concise bullet points, every card fills the same content width, the
     server commands and copy action remain inside server step 2, and **Open Connector App** remains
     inside the connector-configuration card.
-- Reduced the disk image to the two standalone Mac applications. Required server installer and
-  bridge files are embedded in Local Assistant and enter the exported ZIP only after the user
-  requests it; development tests and documentation are excluded from that payload.
+- Reduced the disk image to the two standalone Mac applications.
+  - Required server installer and bridge files are embedded in Local Assistant and enter the
+    exported ZIP only after the user requests it; development tests and documentation are excluded
+    from that payload.
 - Added a distinct generated icon to `OpenClaw Connector.app` and declared it in the connector
   bundle metadata.
 - Preserved the app's network-denied sandbox while adding user-selected write access solely for the
@@ -1896,17 +1945,19 @@ Historical work record
 - Git index record, not an independently established release date: [Unambiguous clean-device OpenClaw setup](#v35--unambiguous-clean-device-openclaw-setup).
 - Preserves the documented intermediate release; no separate commit/build is invented.
 - Replaced the conceptual four-step guide with separate **ON THE OPENCLAW SERVER** and **ON THIS
-  MAC** sections. Every command states its execution location, whether it runs unchanged, and
-  whether a prompt expects input.
+  MAC** sections.
+  - Every command states its execution location, whether it runs unchanged, and whether a prompt
+    expects input.
 - Normalized all six step cards to the same width and minimum height, with aligned **WHERE**, **DO
   THIS**, and **EXPECT** rows instead of dense instruction paragraphs.
 - Added `OpenClaw Server Setup.zip`, whose interactive server installer installs and verifies the
   read-only bridge, enables the agent endpoint, restarts OpenClaw, and prints the three values
   needed on the Mac without asking the user to edit a file.
 - Added a separately packaged `OpenClaw Connector.app` containing its own Python and LangGraph
-  runtime. It detects the local spool, saves configuration and Keychain credentials through the
-  packaged connector, and starts a per-user background service without requiring Python, Git,
-  Terminal, or project source on the user's Mac.
+  runtime.
+  - It detects the local spool, saves configuration and Keychain credentials through the packaged
+    connector, and starts a per-user background service without requiring Python, Git, Terminal, or
+    project source on the user's Mac.
 - Added a complete release disk image containing both applications and the server setup kit, while
   keeping all network access outside `Local Assistant.app`.
 - Advanced the application to v3.5 build 35.
@@ -1928,14 +1979,14 @@ Historical work record
 
 - Git index record, not an independently established release date: [Live OpenClaw status and in-app setup](#v34--live-openclaw-status-and-in-app-setup).
 - Preserves the documented intermediate release; no separate commit/build is invented.
-- Added a live **Connection status** summary to the OpenClaw Settings section. While the
-  user-controlled ability is enabled, Local Assistant checks the connector's bounded, non-secret
-  local heartbeat once per second and reports Off, Checking, Not detected, Running but not yet
-  verified, Ready, or Needs attention.
+- Added a live **Connection status** summary to the OpenClaw Settings section.
+  - While the user-controlled ability is enabled, Local Assistant checks the connector's bounded,
+    non-secret local heartbeat once per second and reports Off, Checking, Not detected, Running but
+    not yet verified, Ready, or Needs attention.
 - Added a same-window **OpenClaw Setup** guide opened from Settings, with plain-language
-  preparation, installation, secure configuration, start, recovery, and privacy steps. The
-  installation-specific spool path can be copied there, and optional source-install commands remain
-  collapsed until requested.
+  preparation, installation, secure configuration, start, recovery, and privacy steps.
+  - The installation-specific spool path can be copied there, and optional source-install commands
+    remain collapsed until requested.
 - Kept the privacy boundary unchanged: Local Assistant has no network entitlement, never reads the
   OpenClaw origin or Keychain credentials, and stops both automatic reminder refreshes and heartbeat
   monitoring when the connection ability is disabled.
@@ -1998,8 +2049,8 @@ Historical work record
   Assistant-owned reminders.
 - Kept the sandboxed app network-free and added an opt-in separate LangGraph connector with exact
   HTTPS origins, separate Keychain credentials, bounded owner-only no-follow spool IPC, complete
-  outbound disclosure, and an independently disabled OpenClaw agent lane. Git reconciliation:
-  Refreshed release audit assumptions without a new application version.
+  outbound disclosure, and an independently disabled OpenClaw agent lane.
+  - Git reconciliation: Refreshed release audit assumptions without a new application version.
 - Added a complete-snapshot CloudBase reminder cache because the remote rows have no incremental
   timestamp or deletion tombstone. A malformed, partial, timed-out, or unembeddable snapshot never
   replaces the previous complete cache.
@@ -2013,8 +2064,9 @@ Historical work record
   OpenClaw-managed and legacy/unknown rows.
 - Added a separate Python connector using LangGraph and durable SQLite checkpoints, exact HTTPS
   origins, separate Keychain credentials, bounded owner-only spool files, and reminder versus
-  full-operator lanes. Both lanes are disabled until explicitly configured; the app itself retains
-  no network entitlement.
+  full-operator lanes.
+  - Both lanes are disabled until explicitly configured; the app itself retains no network
+    entitlement.
 - Added an OpenClaw plugin route that accepts only the narrow schema-v1 reminder contract, always
   requires `calendarPolicy:"never"`, invokes a fixed bridge command, and never accepts a calendar
   identifier.
@@ -2164,9 +2216,9 @@ Retrospective work record; retained source in `1251e1d`, `ea00a67`, `cb647a8` (2
 - Added Clear Search Index, letting a user rebuild the search index from scratch without deleting
   the app or losing folder access and conversation history.
 - Added Remove Downloaded Models for a clean reinstall of the model files alone.
-- Showed the on-disk storage each action would free, directly beside its button. Git reconciliation:
-  Committed Settings reset controls and storage displays, with the documented v2.6–v3.1 iteration
-  history; required one retained root-level app bundle after rebuild.
+- Showed the on-disk storage each action would free, directly beside its button.
+  - Git reconciliation: Committed Settings reset controls and storage displays, with the documented
+    v2.6–v3.1 iteration history; required one retained root-level app bundle after rebuild.
 - Added **Check Now** to Settings, re-verifying installed models and re-counting indexed files on
   demand instead of only at launch.
 - Added **Clear Search Index**, deleting every indexed file, passage, and vector, then immediately
@@ -2268,8 +2320,8 @@ Retrospective work record; retained source in `1251e1d`, `ea00a67`, `cb647a8` (2
 - Git index record, not an independently established release date: [Evidence-backed result cards and honest visual-search limits](#v22--evidence-backed-result-cards-and-honest-visual-search-limits).
 - Preserves the documented intermediate release; no separate commit/build is invented.
 - Stopped a hard file-type constraint from qualifying otherwise unrelated files when a request also
-  contains a topic or content description. A non-empty search now requires filename, path, keyword,
-  or semantic evidence.
+  contains a topic or content description.
+  - A non-empty search now requires filename, path, keyword, or semantic evidence.
 - Derived hard file-type filters from the user's own words instead of trusting a model-generated
   kind. Requests for files containing images no longer become an invented PDF or image-file
   constraint.
@@ -2277,8 +2329,9 @@ Retrospective work record; retained source in `1251e1d`, `ea00a67`, `cb647a8` (2
   indexed passage for keyword and semantic matches and calibrated wording for uncertain semantic
   relations.
 - Reported requests that require recognizing visual subjects or embedded images as unsupported by
-  the current text-and-OCR index. This prevents false result cards while preserving the separately
-  scoped path to local multimodal retrieval.
+  the current text-and-OCR index.
+  - This prevents false result cards while preserving the separately scoped path to local multimodal
+    retrieval.
 
 ### Delivered
 
@@ -2301,14 +2354,14 @@ Retrospective work record; retained source in `1251e1d`, `ea00a67`, `cb647a8` (2
   and stopped adaptive file-type expansion at the same boundary, preventing large indexes from
   producing a 5,120-neighbor database error.
 - Added restrained hover feedback to every custom in-window button while preserving disabled states,
-  keyboard focus, stable layout, and reduced-motion behavior. Native macOS alert and menu buttons
-  retain their system-provided pointer states.
+  keyboard focus, stable layout, and reduced-motion behavior.
+  - Native macOS alert and menu buttons retain their system-provided pointer states.
 - Confirmed that extracted passages are embedded with the local Qwen text model, stored in
   sqlite-vec, and combined with filename, path, keyword, type, and recency signals during ranking.
 - Clarified that standalone images and image-only PDF pages contribute OCR text, not a visual
-  embedding. A chart can be found from its labels, caption, or surrounding extracted text;
-  recognizing an unlabeled histogram by shape requires a future local image-text model or
-  image-captioning stage.
+  embedding.
+  - A chart can be found from its labels, caption, or surrounding extracted text; recognizing an
+    unlabeled histogram by shape requires a future local image-text model or image-captioning stage.
 
 ### Delivered
 
@@ -2327,9 +2380,9 @@ Retrospective work record; retained source in `1251e1d`, `ea00a67`, `cb647a8` (2
 
 - Git index record, not an independently established release date: [Selectable voice interactions, finalized speech, and conversational follow-ups](#v20--selectable-voice-interactions-finalized-speech-and-conversational-follow-ups).
 - Preserves the documented intermediate release; no separate commit/build is invented.
-- Added a persistent Voice input setting with **Click to speak** and **Hold Space** choices. Click
-  mode sends after two seconds of silence; hold mode records while Space is held and sends on
-  release without taking over the Space key during text editing.
+- Added a persistent Voice input setting with **Click to speak** and **Hold Space** choices.
+  - Click mode sends after two seconds of silence; hold mode records while Space is held and sends
+    on release without taking over the Space key during text editing.
 - Kept live multilingual recognition for immediate feedback, then added one complete in-memory
   transcription pass before sending so the newest words and language decision are no longer limited
   to the last streaming hypothesis.
@@ -2386,8 +2439,8 @@ Retrospective work record; retained source in `1251e1d`, `ea00a67`, `cb647a8` (2
   restrained scan texture, compact local-status rail, black monospaced hierarchy, and signal-red
   command markers.
 - Replaced rounded command cards and material controls with square-edged file modules, acquisition
-  corners, section rules, and plain Open and Reveal actions. Main-screen modules omit absolute paths
-  while retained History preserves the established record.
+  corners, section rules, and plain Open and Reveal actions.
+  - Main-screen modules omit absolute paths while retained History preserves the established record.
 - Kept the idle prompt centered, moved the current request control to the bottom after interaction,
   and preserved live voice text, local processing state, responsive file wrapping, reduced-motion
   behavior, and the separate History screen.
@@ -2414,9 +2467,9 @@ Retrospective work record; retained source in `1251e1d`, `ea00a67`, `cb647a8` (2
   screen; beginning another request replaces that presentation instead of adding another bubble.
 - Displays file findings in a centered adaptive grid with a restrained acquisition animation, while
   retaining explicit Open and Reveal actions and a reduced-motion fallback.
-- Moved the established chronological message layout to an in-window History screen. It includes
-  restored messages and new requests from the current launch, while reopening the application resets
-  only the main command presentation.
+- Moved the established chronological message layout to an in-window History screen.
+  - It includes restored messages and new requests from the current launch, while reopening the
+    application resets only the main command presentation.
 
 ### Delivered
 
@@ -2438,10 +2491,10 @@ Retrospective work record; retained source in `1251e1d`, `ea00a67`, `cb647a8` (2
   guesses from being presented as folder evidence.
 - Recovered explicit file and folder searches when the local routing model omits its structured
   marker.
-- Added the installed release number to Settings. Git reconciliation: Committed the v1.7–v2.5
-  iteration history: command/history redesign, light presentation, bounded click/hold voice input,
-  evidence-backed results, folder-aware indexing/retrieval, layout refactoring, and v2.5/build-25
-  metadata.
+- Added the installed release number to Settings.
+  - Git reconciliation: Committed the v1.7–v2.5 iteration history: command/history redesign, light
+    presentation, bounded click/hold voice input, evidence-backed results, folder-aware
+    indexing/retrieval, layout refactoring, and v2.5/build-25 metadata.
 
 ### Delivered
 
@@ -2481,12 +2534,13 @@ Retrospective work record; retained source in `1251e1d`, `ea00a67`, `cb647a8` (2
 
 - Git index record, not an independently established release date: [Recordings end on a pause and send what was said](#v15--recordings-end-on-a-pause-and-send-what-was-said).
 - Preserves the documented intermediate release; no separate commit/build is invented.
-- Fixed a spoken request never being sent after the recording ended on its own. Finishing ran inside
-  the task that following the recording had just cancelled, so the request was abandoned silently.
+- Fixed a spoken request never being sent after the recording ended on its own.
+  - Finishing ran inside the task that following the recording had just cancelled, so the request
+    was abandoned silently.
 - Fixed the recording not ending after a pause. The level below which audio counted as quiet was far
   lower than a quiet room reports, so a pause was never recognized.
-- Ended a recording on a pause in the audio rather than on recognized text. Recognition lags speech
-  by about a second, so waiting for text delayed the stop or prevented it.
+- Ended a recording on a pause in the audio rather than on recognized text.
+  - Recognition lags speech by about a second, so waiting for text delayed the stop or prevented it.
 - Shortened the pause that ends a recording to two seconds.
 - Reported a capture that fails instead of ending silently. A failed stream previously left the
   interface showing a recording that was no longer running, with no message and no error.
@@ -2513,15 +2567,17 @@ Retrospective work record; retained source in `1251e1d`, `ea00a67`, `cb647a8` (2
 - Replaced the text field with a live waveform while the microphone is open, drawn from the audio
   levels the speech model reports rather than a decorative animation.
 - Showed recognized words in the conversation as they are spoken, so it is clear what the app has
-  captured and when to stop. Settled words are shown plainly and words still being revised are
-  dimmed, because continuous recognition rewrites its most recent words as more audio arrives.
+  captured and when to stop.
+  - Settled words are shown plainly and words still being revised are dimmed, because continuous
+    recognition rewrites its most recent words as more audio arrives.
 - Ended a recording automatically after a pause, while the microphone control still stops it
   immediately.
-- Stopped writing microphone audio to disk. Speech is recognized from memory as it arrives, so no
-  recording file is created, and any file left by an earlier version is deleted at startup.
-- Added a preparing state shown before capture begins. Continuous recognition needs the speech model
-  loaded first, so the interface says so instead of opening the microphone and discarding what it
-  cannot yet recognize.
+- Stopped writing microphone audio to disk.
+  - Speech is recognized from memory as it arrives, so no recording file is created, and any file
+    left by an earlier version is deleted at startup.
+- Added a preparing state shown before capture begins.
+  - Continuous recognition needs the speech model loaded first, so the interface says so instead of
+    opening the microphone and discarding what it cannot yet recognize.
 
 ### Delivered
 
@@ -2564,8 +2620,8 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 - Removed the network path monitor that the vendored speech dependency started whenever it
   constructed a model-hub client, so no code in the application observes network state.
 - Removed that dependency's fallback that downloaded a missing speech tokenizer from the internet,
-  and moved the tokenizer into the verified offline model package instead. A missing tokenizer now
-  reports a reinstall instruction rather than attempting a connection.
+  and moved the tokenizer into the verified offline model package instead.
+  - A missing tokenizer now reports a reinstall instruction rather than attempting a connection.
 - Stored both dependency modifications in the repository and re-applied and verified them during
   preparation, so refreshing a pinned checkout cannot silently restore the original network code.
 - Extended the boundary audit to reject any executable in the bundle that links a networking library
@@ -2617,8 +2673,8 @@ After a few such turns the model reproduced the sentence as its own answer, so e
 - Added a native test target with 46 automated tests covering request routing, search-text escaping,
   passage offsets, card-aware answers, and scanner exclusions.
 - Added previews for every model readiness state, so the not-installed and damaged wording can be
-  reviewed in both appearances without removing or corrupting installed model files. They are
-  excluded from the shipped application.
+  reviewed in both appearances without removing or corrupting installed model files.
+  - They are excluded from the shipped application.
 
 ### Delivered
 
