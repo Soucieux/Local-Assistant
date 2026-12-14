@@ -1,7 +1,10 @@
-# OpenClaw Connector
+# 🔌 OpenClaw Connector
 
-OpenClaw Connector is the only part of Local Assistant that can use the network. It is a separate
-app with its own packaged runtime.
+> OpenClaw Connector is the only part of Local Assistant that can use the network.
+
+## 🔄 How it works
+
+The Connector is a separate app with its own packaged runtime.
 
 For each request, it:
 
@@ -22,13 +25,7 @@ read-only lane instead.
 The Connector cannot read indexed files, result cards, or conversation history. Tokens stay in
 macOS Keychain, and the private SSH key stays in Connector Application Support.
 
-Current release components:
-
-- Local Assistant and Connector: **v6.7 (build 67)**
-- Connector runtime: **v1.9.3**
-- OpenClaw server bridge: **v1.4.0**
-
-## Terms used in setup
+## 📖 Terms used in setup
 
 - **Connector:** the separate Mac app that is allowed to contact OpenClaw.
 - **Spool:** the private folder used to exchange small request and response files with Local Assistant.
@@ -40,7 +37,7 @@ Current release components:
 - **A2A:** Agent-to-Agent, the protocol used for every delegated OpenClaw agent request.
 - **Agent Card:** the description the Connector checks before sending an A2A message.
 
-## Normal installed-app setup
+## 🚀 Normal installed-app setup
 
 Open **Local Assistant → Settings → OpenClaw Connection → Open Setup**. Local Assistant opens
 only a Connector with the same version and build.
@@ -112,7 +109,7 @@ entries, which is why cleanup is an explicit in-app action.
 
 The following sections are only for a developer who deliberately cloned the repository.
 
-## Advanced source install
+## 🔨 Advanced source install
 
 Python 3.10 or newer is required. Open Terminal in this `OpenClawConnector` source directory, then
 run this block unchanged. Do not edit any file:
@@ -124,7 +121,7 @@ python3 -m venv .venv
 
 The virtual environment is local build state and must not be committed.
 
-## Advanced source configuration
+## 🧩 Advanced source configuration
 
 First create the Connector key from the packaged setup app, or place an owner-only Ed25519 private
 key at the path defined by the connector constants. Obtain the full Ed25519 server host-key line
@@ -166,7 +163,7 @@ booleans only. `forget` deletes the Connector's exact local data and two Keychai
 
 The source CLI deliberately has no persistent run command.
 
-## Local checks
+## 🧪 Local checks
 
 ```zsh
 .venv/bin/python -m unittest discover -s tests -p 'test_*.py'
@@ -184,3 +181,28 @@ Its disk image contains no saved server values or credentials; those remain outs
 bundle in Connector Application Support and macOS Keychain.
 
 </details>
+
+## 📦 Current release
+
+Current release components:
+
+- Local Assistant and Connector: **v6.7 (build 67)**
+- Connector runtime: **v1.9.3**
+- OpenClaw server bridge: **v1.4.0**
+
+---
+
+<!-- project-control:section=ignore -->
+## 🔒 License
+
+**PROPRIETARY SOFTWARE — ALL RIGHTS RESERVED**
+
+Copyright © 2024–2026 Soucieux. All rights reserved.
+
+The original source code, documentation, and other original materials in this repository are proprietary and are not open-source software.
+
+Except where applicable law expressly permits otherwise, no permission is granted to copy, modify, publish, distribute, sublicense, sell, deploy, or create derivative works from these materials, in whole or in part, without prior written authorization from the copyright owner.
+
+Access to this repository does not grant a license. Third-party software and materials remain subject to their respective license terms.
+
+*This private project is not open for external contributions.*

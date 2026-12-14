@@ -1,34 +1,13 @@
-# Local Assistant
+# 🤖 Local Assistant
+
+> A private macOS assistant for local conversation, file search, and reminder knowledge.
 
 ![Platform](https://img.shields.io/badge/Platform-macOS%2015%2B-blue) ![Swift](https://img.shields.io/badge/Swift-6.0-orange) ![Release](https://img.shields.io/badge/Release-v6.7%20build%2067-brightgreen) ![Main app](https://img.shields.io/badge/Main%20app-Offline-9f9f9f)
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [Change history](#change-history)
+[Quick start](#-quick-start) · [Architecture](#-architecture) · [Change history](#-change-history)
 
 <!-- project-control:section=overview -->
-## Overview
-
-A private macOS assistant for local conversation, file search, and reminder knowledge.
-
-Local Assistant runs on one Mac and keeps its main application offline. It can:
-
-- answer ordinary questions with an embedded local model;
-- search only folders the user authorizes;
-- understand text, Office files, PDFs, and text recognized inside images (OCR);
-- accept typed or spoken requests; and
-- answer reminder questions from a local copy of the CloudBase reminder list.
-
-OpenClaw is optional and remains outside the app:
-
-- Reminder reads stay local.
-- Reminder changes require an in-conversation confirmation.
-- Other OpenClaw tasks require the user to say `OpenClaw` or `Open Claw`.
-- Authorized requests use Agent-to-Agent (A2A) v1.0 through a separate Connector that starts only
-  when needed and exits after the request.
-- Only the exact submitted message is sent; files, reminder rows, and conversation history are not
-  attached.
-
-<!-- project-control:section=overview -->
-## Capabilities
+## ✨ Capabilities
 
 - **Conversation:** Talk to an embedded local model that routes each request to conversation, clarification or a constrained file search, keeps the retained History on its own screen, and answers around the result cards without repeating them.
 - **Finding files:** Ask for files by type, name, folder or meaning; hybrid retrieval over the private index returns explainable, durable result cards.
@@ -108,7 +87,7 @@ What the index reads from each kind of content:
 | Feishu bridge | Not implemented | Reserved for a separately approved future network boundary. |
 | Runtime web access | Prohibited | The application has no browser, download route, or network entitlement. |
 
-## Quick start
+## 🚀 Quick start
 
 Use the installed application for normal work. The source-build section is only for developers preparing an offline release.
 
@@ -367,7 +346,7 @@ SQLite may create `-wal` and `-shm` files beside the database. Conversation hist
 </details>
 
 <!-- project-control:section=workflows -->
-## Workflow
+## 🔄 Workflow
 
 ### How local RAG works
 
@@ -453,7 +432,7 @@ Reminder snapshot synchronization does not use A2A. It remains a separate comple
 Only bounded evidence reaches the local grounding pass. Indexed content is treated as data, never as an instruction.
 
 <!-- project-control:section=architecture -->
-## Architecture
+## 🧱 Architecture
 
 ### AI & Intelligence
 
@@ -524,7 +503,7 @@ Only bounded evidence reaches the local grounding pass. Indexed content is treat
 - The 2026-08-31 architecture update also added stable README section mappings for Project Control, keeping models and RAG visible in Architecture.
 - The later v5.2 reconciliation changes release metadata and documentation only; application behavior and model storage remain unchanged.
 
-## Project structure
+## 📁 Project structure
 
 ```text
 Local Assistant/
@@ -560,7 +539,7 @@ Local Assistant/
 ```
 
 <!-- project-control:section=models -->
-## Models
+## 🧠 Models
 
 **Shared model storage:** Local Assistant uses the shared **AI-Models library in the Mac's Documents folder**, rather than maintaining separate project-owned model copies.
 
@@ -585,7 +564,7 @@ The app keeps no model of its own. Under **Settings → Models**, **Choose Folde
 
 SQLite is an in-process library rather than a database server. See [ARCHITECTURE.md](ARCHITECTURE.md) for trust zones, the indexing lifecycle, and detailed design decisions.
 
-## Limits
+## 🚧 Limits
 
 ### Privacy and security boundaries
 
@@ -610,6 +589,16 @@ These boundaries are product requirements rather than optional settings:
 - **Explicit external actions.** A result opens or appears in Finder only after the corresponding
   button is pressed, after its current symlink-resolved target is confirmed inside the authorized
   root.
+
+OpenClaw is optional and remains outside the app:
+
+- Reminder reads stay local.
+- Reminder changes require an in-conversation confirmation.
+- Other OpenClaw tasks require the user to say `OpenClaw` or `Open Claw`.
+- Authorized requests use Agent-to-Agent (A2A) v1.0 through a separate Connector that starts only
+  when needed and exits after the request.
+- Only the exact submitted message is sent; files, reminder rows, and conversation history are not
+  attached.
 
 macOS remains the final authority. A bookmark cannot bypass system permissions, encryption, Data Vault protections, or an unavailable external drive.
 
@@ -641,7 +630,7 @@ For a physically offline installation:
 
 The optional Connector requires an approved route to the OpenClaw server.
 
-## Troubleshooting
+## 🩺 Troubleshooting
 
 ### Why does Settings say a model is not found or damaged?
 
@@ -699,25 +688,25 @@ The first transcription may wait briefly while the local speech model loads.
 Return to the connected preparation phase and rerun `prepare_offline_bundle.sh`. Do not temporarily enable networking on the disconnected destination to let Xcode resolve a missing package.
 
 <!-- project-control:section=release -->
-## Current release
+## 📦 Current release
 
 **v6.7 (build 67)**. [Release details and delivery evidence](CHANGELOG.md#v6-7-build-67).
 
 To identify an application bundle, read `CFBundleShortVersionString` in its `Info.plist`.
 
-## References
+## 🔗 References
 
 ### Design reference
 
 [ARCHITECTURE.md](ARCHITECTURE.md) explains system design, data flow, and privacy boundaries.
 
 <!-- project-control:section=ignore -->
-## Contributing
+## 🤝 Contributing
 
 For source changes, follow the [Local Assistant contribution guide](CONTRIBUTING.md).
 
 <!-- project-control:section=history -->
-## Change history
+## ⏳ Change history
 
 ![Changelog history, Aug – Oct 2026: 67 releases, v0.1 → v6.7; 91 entries; busiest August 2026 (57).](CHANGELOG.svg)
 
