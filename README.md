@@ -2,7 +2,7 @@
 
 > A private macOS assistant for local conversation, file search, and reminder knowledge.
 
-![Platform](https://img.shields.io/badge/Platform-macOS%2015%2B-blue) ![Swift](https://img.shields.io/badge/Swift-6.0-orange) ![Release](https://img.shields.io/badge/Release-v6.7%20build%2067-brightgreen) ![Main app](https://img.shields.io/badge/Main%20app-Offline-9f9f9f)
+![Platform](https://img.shields.io/badge/Platform-macOS%2015%2B-blue) ![Swift](https://img.shields.io/badge/Swift-6.0-orange) ![Release](https://img.shields.io/badge/Release-v6.8%20build%2068-brightgreen) ![Main app](https://img.shields.io/badge/Main%20app-Offline-9f9f9f)
 
 [Quick start](#-quick-start) · [Architecture](#-architecture) · [Change history](#-change-history)
 
@@ -690,7 +690,9 @@ Return to the connected preparation phase and rerun `prepare_offline_bundle.sh`.
 <!-- project-control:section=release -->
 ## 📦 Current release
 
-**v6.7 (build 67)**. [Release details and delivery evidence](CHANGELOG.md#v6-7-build-67).
+**v6.8 (build 68)** in source. [Change details](CHANGELOG.md#v6-8-build-68).
+
+The last delivered build is v6.7 (build 67). [Delivery record](CHANGELOG.md#v6-7-build-67).
 
 To identify an application bundle, read `CFBundleShortVersionString` in its `Info.plist`.
 
@@ -708,7 +710,7 @@ For source changes, follow the [Local Assistant contribution guide](CONTRIBUTING
 <!-- project-control:section=history -->
 ## ⏳ Change history
 
-![Changelog history, Aug – Oct 2026: 67 releases, v0.1 → v6.7; 91 entries; busiest August 2026 (57).](CHANGELOG.svg)
+![Changelog history, Aug – Dec 2026: 68 releases, v0.1 → v6.8; 92 entries; busiest August 2026 (57).](CHANGELOG.svg)
 
 **Change-history numbering:** This project uses marketing versions and integer build numbers.
 Follow the [version and build policy](CONTRIBUTING.md#version-and-build-policy).
@@ -719,6 +721,7 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 
 | Record | Date | Highlights | Details |
 |---|---|---|---|
+| v6.8 / build 68 | 2026-12-18 | <ul><li><strong>Inference dependency</strong> The bundled inference engine moves to llama.cpp b12658. The app and Connector source identify v6.8 build 68.</li></ul> | [Full record](CHANGELOG.md#v6-8-build-68) |
 | v6.7 / build 67 | 2026-10-30 | <ul><li><strong>Connector:</strong> The OpenClaw Connector's runtime moves to langgraph 1.2.14, which requires the fixed LangGraph SDK; the Connector never uses the SDK's remote graphs, so nothing it does changes.</li><li><strong>Versions:</strong> Local Assistant and OpenClaw Connector v6.7/build 67, Connector runtime v1.9.3.</li></ul> | [Full record](CHANGELOG.md#v6-7-build-67) |
 | v6.6 / build 66 | 2026-10-25 | <ul><li><strong>Connector:</strong> The OpenClaw Connector's runtime moves to langgraph-checkpoint-sqlite 3.1.2, which keeps namespaces apart in LangGraph's SQLite store; the Connector uses only the checkpointer, so nothing it does changes.</li><li><strong>Versions:</strong> Local Assistant and OpenClaw Connector v6.6/build 66, Connector runtime v1.9.2.</li></ul> | [Full record](CHANGELOG.md#v6-6-build-66) |
 | v6.5 / build 65 | 2026-10-07 | <ul><li><strong>Messages:</strong> Chat, file search, indexing and voice input name the model they are missing, as Settings › Models names it, and point there instead of describing an offline package or bundled models.</li><li><strong>Settings:</strong> The error alert offers Open Settings beside Done when a model is missing.</li><li><strong>Evidence:</strong> 17 focused Swift tests, the Release set's signatures and the offline-boundary audit passed; the alert was reviewed in both appearances, and the installed app launched.</li></ul> | [Full record](CHANGELOG.md#v6-5-build-65) |
@@ -728,7 +731,6 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 | Documentation | 2026-10-06 | <ul><li><strong>Changelog:</strong> The README's Change history opens with a history strip, <code>CHANGELOG.svg</code>, drawn from the changelog: the entries of every period as shaded cells, release months marked, and the span, total and version range beside them.</li></ul> | [Full record](CHANGELOG.md#history-strip) |
 | Documentation | 2026-10-06 | <ul><li><strong>Layout:</strong> The line of section links under the title now holds three quick links, Quick start, Architecture and Change history, in place of one for every section; the outline of the whole README is the one GitHub, Obsidian and Project Control provide.</li></ul> | [Full record](CHANGELOG.md#three-quick-links) |
 | Documentation | 2026-10-06 | <ul><li><strong>Audit:</strong> The Connector's Python stack, CryptoKit, the Carbon hotkey and a Build & Delivery table joined the architecture tables, and the structure tree lists the three root documents.</li></ul> | [Full record](CHANGELOG.md#readme-source-audit) |
-| Documentation | 2026-10-06 | <ul><li><strong>History:</strong> The complete change history now lives in <code>CHANGELOG.md</code>, one entry per change with its summary, what changed, what was checked and how it was delivered; the README table keeps the newest ten rows and opens each entry from its Details cell.</li></ul> | [Full record](CHANGELOG.md#changelog) |
 ---
 
 <!-- project-control:section=ignore -->

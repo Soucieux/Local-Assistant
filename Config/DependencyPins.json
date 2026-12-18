@@ -3,7 +3,7 @@
   "dependencies": {
     "llama.cpp": {
       "repository": "https://github.com/ggml-org/llama.cpp.git",
-      "revision": "a94d563ed801d1da1b8c2432946de07d0231bb3d"
+      "revision": "03813c56e47f6cd7a9b9bc2ad8edcebed88ce342"
     },
     "WhisperKit": {
       "repository": "https://github.com/argmaxinc/WhisperKit.git",

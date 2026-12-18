@@ -2,6 +2,23 @@
 
 Every change to Local Assistant, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v6-8-build-68"></a>
+
+## v6.8 / build 68 — 2026-12-18
+
+- **Inference dependency** The bundled inference engine moves to llama.cpp b12658. The app and Connector source identify v6.8 build 68.
+
+### Changed
+
+- **Native pin.** The llama.cpp source pin moves to upstream b12658. The app links the inference library statically.
+- **Version.** Local Assistant and its companion Connector source advance together. The Connector runtime remains v1.9.3.
+
+### Checked
+
+- **Advisory lookup.** The public replacement revision returned no OSV matches.
+- **Static library.** The arm64 library built with Metal and exported all 30 C functions that the Swift bridge calls. The Swift adapter type-checked against the new header using fixture app types.
+- **Scope.** The check covered the library and adapter. A full signed app build and model inference remain unverified.
+
 <a id="v6-7-build-67"></a>
 
 ## v6.7 / build 67 — 2026-10-30

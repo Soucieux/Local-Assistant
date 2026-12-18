@@ -186,7 +186,8 @@ bundle in Connector Application Support and macOS Keychain.
 
 Current release components:
 
-- Local Assistant and Connector: **v6.7 (build 67)**
+- Local Assistant and Connector source at **v6.8 (build 68)**
+- Last delivered apps at **v6.7 (build 67)**
 - Connector runtime: **v1.9.3**
 - OpenClaw server bridge: **v1.4.0**
 
