@@ -5,7 +5,8 @@
 #
 # Input:  none; needs a network connection, Xcode, CMake and Python 3.10 or newer
 # Reads:  the manifests under Config/ through prepare_dependencies.py and download_models.py
-# Writes: Vendor/ and outputs/LocalAssistant-OfflineKit/, both ignored by Git
+# Writes: Vendor/, outputs/LocalAssistant-OfflineKit/, OpenClawConnector/.venv and the generated
+#         sqlite-vec.c and sqlite-vec.h in LocalAssistant/VendorBridge/, all ignored by Git
 # Run by: hand (README, Build from source, step 2)
 set -euo pipefail
 

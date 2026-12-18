@@ -2,6 +2,37 @@
 
 Every change to Local Assistant, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v6-9-build-69"></a>
+
+## v6.9 / build 69 — 2026-12-18
+
+- **Build from source:** Preparing a fresh copy of the source now creates every file the app needs. Before, the build stopped on a missing sqlite-vec header. The app itself works as before.
+- **Versions:** Local Assistant and OpenClaw Connector v6.9/build 69; the Connector runtime stays at v1.9.3.
+
+### Fixed
+
+- **What was wrong:** `prepare_dependencies.py` generated `sqlite-vec.c` but not `sqlite-vec.h`, which that file and the app's bridge both include.
+  - Git ignores both files, so only a folder that already held the header could build the app.
+  - Preparation finished without an error, and `build_offline.sh` then stopped in the compiler.
+- **Fix:** the script fills in the header template that the pinned sqlite-vec source ships.
+  - The pinned revision and a fixed label replace the commit and date that upstream reads from Git, so every Mac writes the same header.
+  - A template value the script does not know stops preparation.
+- **Script header:** `prepare_offline_bundle.sh` now lists every generated file it writes.
+
+### Checked
+
+- **Tests:** two new tests cover the header's values and the unknown template value, and pass. Run them from the project root with `/usr/bin/python3 -m unittest discover -s Scripts -p 'test_*.py'`.
+- **Clean build:** preparation and the offline build ran in a separate working copy that held only the downloaded models, with neither sqlite-vec file present and nothing placed by hand.
+  - Both v6.9/build 69 bundles pass strict deep signature verification, and the main application passes the offline-boundary audit.
+  - The Connector's frozen runtime starts and lists its commands. The disk image checksum is valid, and the image holds the same two applications.
+- **Same code:** sqlite-vec compiles to the same bytes with the new header as with the one v6.8 used.
+- **Not checked:** the Swift tests were not run, because no Swift source changed. Neither application was opened and no model was run.
+
+### Delivered
+
+- The set built from the clean state replaced the v6.8 artifacts at the project root on 2026-12-18. The signature, offline-boundary, disk image and Connector start checks passed again there.
+- Neither application has been opened yet.
+
 <a id="v6-8-build-68"></a>
 
 ## v6.8 / build 68 — 2026-12-18
@@ -17,7 +48,21 @@ Every change to Local Assistant, newest first, in one shape: the summary from th
 
 - **Advisory lookup.** The public replacement revision returned no OSV matches.
 - **Static library.** The arm64 library built with Metal and exported all 30 C functions that the Swift bridge calls. The Swift adapter type-checked against the new header using fixture app types.
-- **Scope.** The check covered the library and adapter. A full signed app build and model inference remain unverified.
+- **Release build.** The documented preparation and offline build, run in a separate working copy, made the signed v6.8/build 68 main application, the matching signed Connector and `Local Assistant Release.dmg`.
+  - Both bundles pass strict deep signature verification. The disk image checksum is valid, and the image holds the same two applications.
+  - The main application passes the offline-boundary audit, and neither application holds a model.
+  - The Connector's frozen runtime starts and lists its commands. Its 43 tests pass on the packages it was built from.
+- **One file placed by hand.** The build needed `LocalAssistant/VendorBridge/sqlite-vec.h`, copied from the existing project folder. Git ignores that header, and neither the preparation nor the build script created it then.
+  - It names sqlite-vec v0.1.10-alpha.4 at the pinned revision.
+  - A clean checkout of v6.8 cannot build the application; v6.9 fixes that.
+- **Not checked.** No model was run, so answers and search on llama.cpp b12658 are unverified. The Swift tests were not run.
+
+### Delivered
+
+- Committed on 2026-12-18 as `fb1c1c5e`.
+- The set replaced the v6.7 artifacts at the project root on 2026-12-18. The signature, offline-boundary, disk image and Connector start checks passed again there.
+- The replaced v6.7 set was moved to the Trash on 2026-12-18.
+- Neither v6.8 application was opened. v6.9 replaced the set the same day, and the v6.8 set was moved to the Trash.
 
 <a id="v6-7-build-67"></a>
 

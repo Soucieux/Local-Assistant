@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import pathlib
 import shutil
+import string
 import subprocess
 import sys
 import tarfile
@@ -16,6 +17,7 @@ import urllib.request
 
 ARCHIVE_SOCKET_TIMEOUT_SECONDS = 120
 REVISION_MARKER_NAME = ".local-assistant-revision"
+SQLITE_VEC_SOURCE_DATE = "pinned archive"
 
 
 def checkout(repository: str, revision: str, destination: pathlib.Path) -> None:
@@ -162,8 +164,37 @@ def validated_archive_path(path: pathlib.PurePosixPath, member_name: str) -> Non
             depth += 1
 
 
+def write_sqlite_vec_header(source: pathlib.Path, revision: str, destination: pathlib.Path) -> None:
+    """Fill in the version header that sqlite-vec ships only as a template.
+
+    Upstream's Makefile takes the date and commit from a Git checkout. A pinned archive has none,
+    so the pinned revision and a fixed label stand in, and every Mac writes the same header.
+
+    Args:
+        source: Vendored sqlite-vec directory holding ``VERSION`` and ``sqlite-vec.h.tmpl``.
+        revision: Pinned commit revision.
+        destination: Header file to write.
+
+    Raises:
+        KeyError: When the template names a value this script does not supply.
+    """
+    version = (source / "VERSION").read_text().strip()
+    major, minor, patch = version.split("-", 1)[0].split(".")
+    template = string.Template((source / "sqlite-vec.h.tmpl").read_text())
+    destination.write_text(
+        template.substitute(
+            VERSION=version,
+            DATE=SQLITE_VEC_SOURCE_DATE,
+            SOURCE=revision,
+            VERSION_MAJOR=major,
+            VERSION_MINOR=minor,
+            VERSION_PATCH=patch,
+        )
+    )
+
+
 def main() -> int:
-    """Fetch dependency pins and generate the sqlite-vec amalgamation.
+    """Fetch dependency pins and generate the sqlite-vec amalgamation and header.
 
     Returns:
         Zero once every dependency is present, patched, and generated.
@@ -198,6 +229,11 @@ def main() -> int:
     destination = project / "LocalAssistant" / "VendorBridge" / "sqlite-vec.c"
     destination.write_bytes(generated)
     shutil.copystat(sqlite_source / "sqlite-vec.c", destination)
+    write_sqlite_vec_header(
+        sqlite_source,
+        manifest["dependencies"]["sqlite-vec"]["revision"],
+        destination.with_suffix(".h"),
+    )
     return 0
 
 
